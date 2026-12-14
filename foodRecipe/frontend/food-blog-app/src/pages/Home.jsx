@@ -25,7 +25,7 @@ export default function Home() {
             <section className='home'>
                 <div className='left'>
                     <h1>Food Recipe</h1>
-                    <h5>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.</h5>
+                    <h5>Find your next favorite meal, from fluffy idlis and crispy dosas to comforting curries and sweet treats. Browse recipes by meal, adjust ingredients for your table, and share a favorite from your own kitchen.</h5>
                     <button onClick={addRecipe}>Share your recipe</button>
                 </div>
                 <div className='right'>
