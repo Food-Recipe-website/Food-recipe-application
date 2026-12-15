@@ -1,0 +1,682 @@
+[{
+  "_id": {
+    "$oid": "6b201445dabbcec89c6aca16"
+  },
+  "title": "Vegetable Pulao",
+  "ingredients": [
+    "basmati rice 1 cup (200 g)",
+    " mixed vegetables 1.5 cups (200 g)",
+    " onion 1 medium",
+    " cumin seeds 1/2 tsp",
+    " ginger-garlic paste 1 tbsp",
+    " ghee 1 tbsp",
+    " water 1.75 cups",
+    " salt 3/4 tsp"
+  ],
+  "instructions": "Rinse and soak the rice for 15 minutes. Saute cumin, onion, ginger-garlic paste, and vegetables. Add rice, water, and salt, then cover and cook until tender. Serves 2.",
+  "time": "35 minutes",
+  "coverImage": "1797265415169-file",
+  "createdBy": {
+    "$oid": "6b2010d6d1c2c038967f4c8e"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:07:33.935Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:47:48.288Z"
+  },
+  "__v": 0,
+  "servings": 2,
+  "category": "lunch"
+},
+{
+  "_id": {
+    "$oid": "6b20144fdabbcec89c6aca19"
+  },
+  "title": "Paneer Butter Masala",
+  "ingredients": [
+    "paneer 250 g",
+    " tomatoes 3 medium",
+    " onion 1 medium",
+    " butter 2 tbsp",
+    " cream 1/4 cup (60 ml)",
+    " ginger-garlic paste 1 tbsp",
+    " garam masala 1 tsp",
+    " salt 3/4 tsp"
+  ],
+  "instructions": "Saute onion and ginger-garlic paste in butter. Add chopped tomatoes and spices, then cook until soft and blend into a smooth sauce. Simmer the sauce, add paneer and cream, and cook for a few minutes. Serves 2.",
+  "time": "30 minutes",
+  "coverImage": "1797264463089-file",
+  "createdBy": {
+    "$oid": "6b2010d6d1c2c038967f4c8e"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:07:43.107Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-15T07:15:06.684Z"
+  },
+  "__v": 1,
+  "servings": 2,
+  "category": "dinner",
+  "reviews": [
+    {
+      "user": {
+        "$oid": "6b2010d6d1c2c038967f4c8e"
+      },
+      "email": "vani@gmail.com",
+      "rating": 5,
+      "comment": "",
+      "_id": {
+        "$oid": "6b20e7032a4743e3e19386cc"
+      },
+      "createdAt": {
+        "$date": "2026-12-15T07:06:43.630Z"
+      },
+      "updatedAt": {
+        "$date": "2026-12-15T07:15:06.684Z"
+      }
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "6b2016e8dabbcec89c6aca32"
+  },
+  "title": "Chana Masala",
+  "ingredients": [
+    "dried chickpeas 3/4 cup (150 g)",
+    " onion 1 medium",
+    " tomatoes 2 medium",
+    " ginger-garlic paste 1 tbsp",
+    " cumin 1/2 tsp",
+    " ground coriander 1 tsp",
+    " garam masala 1 tsp",
+    " salt 3/4 tsp",
+    " water 4 cups (divided)"
+  ],
+  "instructions": "Soak chickpeas overnight and cook until tender. Saute onion and ginger-garlic paste, add tomatoes and spices, and cook until thick. Stir in the chickpeas with some cooking liquid and simmer for 10 minutes. Serves 2.",
+  "time": "40 minutes",
+  "coverImage": "1797265416022-file",
+  "createdBy": {
+    "$oid": "6b201562dabbcec89c6aca22"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:18:48.766Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:47:48.324Z"
+  },
+  "__v": 0,
+  "servings": 2,
+  "category": "lunch"
+},
+{
+  "_id": {
+    "$oid": "6b2016e9dabbcec89c6aca35"
+  },
+  "title": "Tomato Basil Pasta",
+  "ingredients": [
+    "pasta 200 g",
+    " tomatoes 3 medium",
+    " garlic 3 cloves",
+    " olive oil 2 tbsp",
+    " fresh basil 1/4 cup",
+    " parmesan 1/4 cup (25 g)",
+    " salt 1 tsp",
+    " black pepper 1/4 tsp"
+  ],
+  "instructions": "Boil pasta in salted water until al dente. Saute garlic in olive oil, add chopped tomatoes and simmer until saucy. Toss with pasta, basil, parmesan, and black pepper. Serves 2.",
+  "time": "25 minutes",
+  "coverImage": "1797265416692-file",
+  "createdBy": {
+    "$oid": "6b201562dabbcec89c6aca22"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:18:49.597Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:47:48.329Z"
+  },
+  "__v": 0,
+  "servings": 2,
+  "category": "dinner"
+},
+{
+  "_id": {
+    "$oid": "6b2016eadabbcec89c6aca38"
+  },
+  "title": "Banana Pancakes",
+  "ingredients": [
+    "ripe bananas 2 medium",
+    " flour 1 cup (125 g)",
+    " milk 3/4 cup (180 ml)",
+    " egg 1 large",
+    " baking powder 1 tsp",
+    " cinnamon 1/2 tsp",
+    " butter 1 tbsp"
+  ],
+  "instructions": "Mash the bananas and whisk with milk and egg. Fold in flour, baking powder, and cinnamon. Cook small portions in a buttered pan until golden on both sides. Makes about 6 pancakes (2 servings).",
+  "time": "20 minutes",
+  "coverImage": "1797265417399-file",
+  "createdBy": {
+    "$oid": "6b201562dabbcec89c6aca22"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:18:50.263Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:47:48.333Z"
+  },
+  "__v": 0,
+  "servings": 2,
+  "category": "breakfast"
+},
+{
+  "_id": {
+    "$oid": "6b201933dabbcec89c6aca5d"
+  },
+  "title": "Dal Tadka",
+  "ingredients": [
+    "yellow lentils 3/4 cup (150 g)",
+    " onion 1 medium",
+    " tomato 1 medium",
+    " garlic 3 cloves",
+    " cumin 1/2 tsp",
+    " turmeric 1/2 tsp",
+    " dried red chili 1",
+    " ghee 1 tbsp",
+    " salt 3/4 tsp",
+    " water 3 cups (720 ml)"
+  ],
+  "instructions": "Rinse and cook the lentils with turmeric until soft. Heat ghee, crackle cumin, and saute garlic, onion, tomato, and chili. Stir the tempering into the lentils, add salt, and simmer for 5 minutes. Serves 2.",
+  "time": "35 minutes",
+  "coverImage": "1797265715661-file",
+  "createdBy": {
+    "$oid": "6b201562dabbcec89c6aca22"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:28:35.705Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:47:48.336Z"
+  },
+  "__v": 0,
+  "servings": 2,
+  "category": "lunch"
+},
+{
+  "_id": {
+    "$oid": "6b201934dabbcec89c6aca60"
+  },
+  "title": "Vegetable Pizza",
+  "ingredients": [
+    "pizza dough 250 g",
+    " pizza sauce 1/2 cup (120 ml)",
+    " mozzarella cheese 150 g",
+    " bell pepper 1/2 medium",
+    " onion 1/2 medium",
+    " olives 1/4 cup",
+    " oregano 1 tsp"
+  ],
+  "instructions": "Spread pizza sauce over the dough. Add mozzarella, sliced vegetables, olives, and oregano. Bake in a hot oven until the crust is golden and the cheese is bubbling. Makes 1 medium pizza (2 servings).",
+  "time": "30 minutes",
+  "coverImage": "1797265716512-file",
+  "createdBy": {
+    "$oid": "6b201562dabbcec89c6aca22"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:28:36.526Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:47:48.341Z"
+  },
+  "__v": 0,
+  "servings": 2,
+  "category": "snacks"
+},
+{
+  "_id": {
+    "$oid": "6b201935dabbcec89c6aca63"
+  },
+  "title": "Veg Noodles",
+  "ingredients": [
+    "noodles 200 g",
+    " cabbage 1 cup shredded (70 g)",
+    " carrot 1 medium",
+    " bell pepper 1/2 medium",
+    " spring onions 2 stalks",
+    " garlic 2 cloves",
+    " soy sauce 2 tbsp",
+    " oil 1 tbsp",
+    " black pepper 1/4 tsp"
+  ],
+  "instructions": "Boil noodles until just tender and drain. Stir-fry garlic and vegetables over high heat. Add noodles, soy sauce, and pepper, toss well, and finish with spring onion. Serves 2.",
+  "time": "20 minutes",
+  "coverImage": "1797265717226-file",
+  "createdBy": {
+    "$oid": "6b201562dabbcec89c6aca22"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:28:37.241Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:47:48.347Z"
+  },
+  "__v": 0,
+  "servings": 2,
+  "category": "lunch"
+},
+{
+  "_id": {
+    "$oid": "6b201935dabbcec89c6aca66"
+  },
+  "title": "Veg Burger",
+  "ingredients": [
+    "burger buns 2",
+    " vegetable patties 2 (about 150 g each)",
+    " lettuce leaves 2",
+    " tomato 1 medium",
+    " cheese slices 2",
+    " mayonnaise 2 tbsp",
+    " oil 1 tbsp"
+  ],
+  "instructions": "Pan-fry the vegetable patties until crisp and hot. Toast the buns, spread mayonnaise, then layer lettuce, tomato, cheese, and the patties. Serve warm. Makes 2 burgers.",
+  "time": "25 minutes",
+  "coverImage": "1797265717976-file",
+  "createdBy": {
+    "$oid": "6b201562dabbcec89c6aca22"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:28:37.988Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:47:48.350Z"
+  },
+  "__v": 0,
+  "servings": 2,
+  "category": "snacks"
+},
+{
+  "_id": {
+    "$oid": "6b201936dabbcec89c6aca69"
+  },
+  "title": "Chocolate Cake",
+  "ingredients": [
+    "flour 1.5 cups (190 g)",
+    " sugar 1 cup (200 g)",
+    " cocoa powder 1/2 cup (50 g)",
+    " eggs 2 large",
+    " milk 1 cup (240 ml)",
+    " oil 1/2 cup (120 ml)",
+    " baking powder 1.5 tsp",
+    " vanilla extract 1 tsp"
+  ],
+  "instructions": "Whisk flour, sugar, cocoa, and baking powder. Mix in eggs, milk, oil, and vanilla until smooth. Pour into a greased cake pan and bake at 180 C until a skewer comes out clean. Makes about 8 slices.",
+  "time": "55 minutes",
+  "coverImage": "1797265718629-file",
+  "createdBy": {
+    "$oid": "6b201562dabbcec89c6aca22"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:28:38.645Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:47:48.353Z"
+  },
+  "__v": 0,
+  "servings": 8,
+  "category": "snacks"
+},
+{
+  "_id": {
+    "$oid": "6b2019e1dabbcec89c6aca76"
+  },
+  "title": "Dal Fry",
+  "ingredients": [
+    "toor dal 3/4 cup (150 g)",
+    " onion 1 medium",
+    " tomato 1 medium",
+    " garlic 3 cloves",
+    " cumin 1/2 tsp",
+    " turmeric 1/2 tsp",
+    " dried red chili 1",
+    " ghee 1 tbsp",
+    " salt 3/4 tsp",
+    " water 3 cups (720 ml)"
+  ],
+  "instructions": "Cook the rinsed dal with turmeric until soft. Heat ghee and toast cumin, garlic, and chili. Add onion and tomato and cook until softened. Stir in the dal, season with salt, and simmer for 5 minutes. Serves 2.",
+  "time": "30 minutes",
+  "coverImage": "1797265889846-file",
+  "createdBy": {
+    "$oid": "6b20198cdabbcec89c6aca70"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:31:29.860Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:47:48.355Z"
+  },
+  "__v": 0,
+  "servings": 2,
+  "category": "lunch"
+},
+{
+  "_id": {
+    "$oid": "6b2019e2dabbcec89c6aca79"
+  },
+  "title": "Kadai Paneer",
+  "ingredients": [
+    "paneer 250 g",
+    " bell pepper 1 medium",
+    " tomatoes 2 medium",
+    " onion 1 medium",
+    " ginger 1-inch piece (10 g)",
+    " garlic 3 cloves",
+    " ground coriander 1 tsp",
+    " cumin 1/2 tsp",
+    " cream 2 tbsp",
+    " salt 3/4 tsp"
+  ],
+  "instructions": "Saute onion, ginger, and garlic. Add tomatoes and ground spices and cook into a thick masala. Add bell pepper and paneer, simmer until tender, and finish with cream. Serves 2.",
+  "time": "35 minutes",
+  "coverImage": "1797265890736-file",
+  "createdBy": {
+    "$oid": "6b20198cdabbcec89c6aca70"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:31:30.751Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:47:48.361Z"
+  },
+  "__v": 0,
+  "servings": 2,
+  "category": "dinner"
+},
+{
+  "_id": {
+    "$oid": "6b2019e3dabbcec89c6aca7c"
+  },
+  "title": "Margherita Pizza",
+  "ingredients": [
+    "pizza dough 250 g",
+    " tomato sauce 1/2 cup (120 ml)",
+    " mozzarella 150 g",
+    " fresh basil leaves 10",
+    " olive oil 1 tbsp",
+    " salt 1/4 tsp"
+  ],
+  "instructions": "Spread tomato sauce over the dough and add mozzarella. Bake in a hot oven until the crust is crisp and the cheese melts. Top with fresh basil and a drizzle of olive oil. Makes 1 medium pizza (2 servings).",
+  "time": "25 minutes",
+  "coverImage": "1797265891445-file",
+  "createdBy": {
+    "$oid": "6b20198cdabbcec89c6aca70"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:31:31.465Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:47:48.364Z"
+  },
+  "__v": 0,
+  "servings": 2,
+  "category": "snacks"
+},
+{
+  "_id": {
+    "$oid": "6b2019e4dabbcec89c6aca7f"
+  },
+  "title": "Vegetable Biryani",
+  "ingredients": [
+    "basmati rice 1 cup (200 g)",
+    " mixed vegetables 2 cups (250 g)",
+    " onion 1 large",
+    " yogurt 1/4 cup (60 g)",
+    " ginger-garlic paste 1 tbsp",
+    " biryani masala 1.5 tsp",
+    " mint leaves 1/4 cup",
+    " water 1.5 cups (360 ml)",
+    " salt 1 tsp"
+  ],
+  "instructions": "Parboil the rice. Cook vegetables with onion, ginger-garlic paste, yogurt, and biryani spices. Layer rice and vegetables, cover tightly, and cook on low heat until fragrant and tender. Serves 2.",
+  "time": "50 minutes",
+  "coverImage": "1797265892211-file",
+  "createdBy": {
+    "$oid": "6b20198cdabbcec89c6aca70"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:31:32.224Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:47:48.366Z"
+  },
+  "__v": 0,
+  "servings": 2,
+  "category": "lunch"
+},
+{
+  "_id": {
+    "$oid": "6b2019e4dabbcec89c6aca82"
+  },
+  "title": "Chocolate Fudge Cake",
+  "ingredients": [
+    "flour 1.5 cups (190 g)",
+    " sugar 1 cup (200 g)",
+    " cocoa powder 1/2 cup (50 g)",
+    " eggs 2 large",
+    " milk 3/4 cup (180 ml)",
+    " butter 1/2 cup (115 g)",
+    " baking powder 1.5 tsp",
+    " chocolate 150 g"
+  ],
+  "instructions": "Combine flour, sugar, cocoa, and baking powder. Beat in eggs, milk, and melted butter. Pour into a cake tin and bake at 180 C until set, then top with melted chocolate. Makes about 8 slices.",
+  "time": "60 minutes",
+  "coverImage": "1797265892864-file",
+  "createdBy": {
+    "$oid": "6b20198cdabbcec89c6aca70"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:31:32.881Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:47:48.367Z"
+  },
+  "__v": 0,
+  "servings": 8,
+  "category": "snacks"
+},
+{
+  "_id": {
+    "$oid": "6b201f5e50e994afc60f2a42"
+  },
+  "title": "Masala Dosa",
+  "ingredients": [
+    "dosa rice 1 cup (200 g)",
+    " urad dal 1/4 cup (50 g)",
+    " fenugreek seeds 1/4 tsp",
+    " potatoes 2 medium (300 g)",
+    " onion 1 medium",
+    " mustard seeds 1/2 tsp",
+    " oil 2 tbsp",
+    " salt 1 tsp",
+    " water 2 cups (divided)"
+  ],
+  "instructions": "Soak the rice, dal, and fenugreek, then grind with water into a smooth batter. Ferment overnight. Boil and mash the potatoes; saute onion and mustard seeds, then mix in the potato and salt. Spread batter on a hot pan, cook with a little oil, add potato masala, and fold. Makes about 4 dosas for 2 servings.",
+  "time": "45 minutes (plus fermentation)",
+  "servings": 2,
+  "category": "breakfast",
+  "coverImage": "1797267294322-file",
+  "createdBy": {
+    "$oid": "6b20198cdabbcec89c6aca70"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:54:54.391Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:54:54.391Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b201f5f50e994afc60f2a45"
+  },
+  "title": "Idli Sambar",
+  "ingredients": [
+    "idli rice 1 cup (200 g)",
+    " urad dal 1/4 cup (50 g)",
+    " fenugreek seeds 1/4 tsp",
+    " salt 1 tsp",
+    " water 2 cups (divided)",
+    " sambar 2 cups (480 ml)"
+  ],
+  "instructions": "Soak rice and dal separately, grind until smooth, combine, and ferment overnight. Fold in salt, pour batter into greased idli moulds, and steam for 10 to 12 minutes. Serve with hot sambar. Makes about 8 idlis for 2 servings.",
+  "time": "30 minutes (plus fermentation)",
+  "servings": 2,
+  "category": "breakfast",
+  "coverImage": "1797267295326-file",
+  "createdBy": {
+    "$oid": "6b20198cdabbcec89c6aca70"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:54:55.343Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-15T07:07:17.615Z"
+  },
+  "__v": 1,
+  "reviews": [
+    {
+      "user": {
+        "$oid": "6b2010d6d1c2c038967f4c8e"
+      },
+      "email": "vani@gmail.com",
+      "rating": 5,
+      "comment": "",
+      "_id": {
+        "$oid": "6b20e7252a4743e3e19386db"
+      },
+      "createdAt": {
+        "$date": "2026-12-15T07:07:17.615Z"
+      },
+      "updatedAt": {
+        "$date": "2026-12-15T07:07:17.615Z"
+      }
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "6b201f5f50e994afc60f2a48"
+  },
+  "title": "Medu Vada",
+  "ingredients": [
+    "urad dal 1 cup (200 g)",
+    " onion 1/4 medium",
+    " green chili 1",
+    " ginger 1 tsp grated",
+    " cumin seeds 1/2 tsp",
+    " salt 3/4 tsp",
+    " oil 2 cups (for frying)"
+  ],
+  "instructions": "Soak urad dal for 4 hours, drain well, and grind to a thick fluffy batter. Mix in onion, chili, ginger, cumin, and salt. Shape into rings with wet hands and deep-fry until crisp and golden. Makes about 6 vadas for 2 servings.",
+  "time": "35 minutes (plus soaking)",
+  "servings": 2,
+  "category": "breakfast",
+  "coverImage": "1797267295962-file",
+  "createdBy": {
+    "$oid": "6b20198cdabbcec89c6aca70"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:54:55.978Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-15T07:06:59.080Z"
+  },
+  "__v": 1,
+  "reviews": [
+    {
+      "user": {
+        "$oid": "6b2010d6d1c2c038967f4c8e"
+      },
+      "email": "vani@gmail.com",
+      "rating": 5,
+      "comment": "",
+      "_id": {
+        "$oid": "6b20e7132a4743e3e19386d3"
+      },
+      "createdAt": {
+        "$date": "2026-12-15T07:06:59.080Z"
+      },
+      "updatedAt": {
+        "$date": "2026-12-15T07:06:59.080Z"
+      }
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "6b201f6050e994afc60f2a4b"
+  },
+  "title": "Poha",
+  "ingredients": [
+    "thick poha 2 cups (160 g)",
+    " onion 1 medium",
+    " potato 1 medium",
+    " peanuts 1/4 cup (35 g)",
+    " mustard seeds 1/2 tsp",
+    " turmeric 1/4 tsp",
+    " curry leaves 8",
+    " lemon 1/2",
+    " oil 1 tbsp",
+    " salt 3/4 tsp"
+  ],
+  "instructions": "Rinse poha briefly and drain. Heat oil, crackle mustard seeds, then saute peanuts, curry leaves, onion, and diced potato until tender. Add turmeric, poha, and salt; toss gently until hot. Finish with lemon juice. Serves 2.",
+  "time": "20 minutes",
+  "servings": 2,
+  "category": "breakfast",
+  "coverImage": "1797267296623-file",
+  "createdBy": {
+    "$oid": "6b20198cdabbcec89c6aca70"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:54:56.635Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:54:56.635Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b201f6150e994afc60f2a4e"
+  },
+  "title": "Upma",
+  "ingredients": [
+    "semolina (rava) 1 cup (170 g)",
+    " water 2.5 cups (600 ml)",
+    " onion 1 medium",
+    " carrot 1/2 medium",
+    " peas 1/4 cup (35 g)",
+    " mustard seeds 1/2 tsp",
+    " urad dal 1 tbsp",
+    " ghee 1 tbsp",
+    " salt 3/4 tsp"
+  ],
+  "instructions": "Dry-roast semolina until fragrant and set aside. Heat ghee, crackle mustard seeds, and saute urad dal, onion, carrot, and peas. Add water and salt, bring to a boil, then slowly stir in semolina. Cover and cook on low heat until fluffy. Serves 2.",
+  "time": "25 minutes",
+  "servings": 2,
+  "category": "breakfast",
+  "coverImage": "1797267297395-file",
+  "createdBy": {
+    "$oid": "6b20198cdabbcec89c6aca70"
+  },
+  "createdAt": {
+    "$date": "2026-12-14T16:54:57.413Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:54:57.413Z"
+  },
+  "__v": 0
+}]
