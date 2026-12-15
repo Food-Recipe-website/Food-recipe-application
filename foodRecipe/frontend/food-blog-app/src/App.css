@@ -146,6 +146,37 @@ section{
   gap: 0.5rem;
 }
 
+.recipe-search{
+  width: 80%;
+  margin: 0 auto 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.recipe-search input{
+  width: min(420px, 70%);
+  height: 38px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #9ca3af;
+  border-radius: 20px;
+  outline: none;
+}
+
+.recipe-search input:focus{
+  border-color: #213547;
+  box-shadow: 0 0 0 2px rgba(33, 53, 71, 0.12);
+}
+
+.recipe-search button{
+  border: none;
+  border-radius: 20px;
+  padding: 0.45rem 1rem;
+  color: white;
+  background-color: #213547;
+  cursor: pointer;
+}
+
 .recipe-filters button{
   border: none;
   border-radius: 20px;
@@ -372,6 +403,92 @@ section{
 
 .serving-note{
   font-size: 0.85rem;
+}
+
+.reviews-section{
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: #f7fbf9;
+  box-shadow: 0 1px 4px rgba(33, 53, 71, 0.12);
+}
+
+.reviews-summary{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.review-form{
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.review-form fieldset{
+  border: none;
+}
+
+.review-form legend{
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.star{
+  border: none;
+  background: transparent;
+  color: #a9b0b5;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.star.selected{
+  color: #f6b100;
+}
+
+.review-form textarea{
+  min-height: 90px;
+  resize: vertical;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  padding: 0.75rem;
+}
+
+.review-submit{
+  justify-self: start;
+  border: none;
+  border-radius: 6px;
+  padding: 0.55rem 1rem;
+  color: white;
+  background: #213547;
+  cursor: pointer;
+}
+
+.review-error{
+  color: #b91c1c;
+  font-size: 0.9rem;
+}
+
+.review-list{
+  display: grid;
+  gap: 0.75rem;
+}
+
+.review-item{
+  border-top: 1px solid #dbe5df;
+  padding-top: 0.75rem;
+}
+
+.review-meta{
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #213547;
+}
+
+.review-meta span{
+  color: #f6b100;
 }
 
 .active{

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLoaderData, useNavigate } from 'react-router-dom'
 import { BsStopwatchFill } from "react-icons/bs";
 import { FaHeart } from "react-icons/fa6";
@@ -18,19 +18,27 @@ export default function RecipeItems() {
     const recipes = useLoaderData()
     const [allRecipes, setAllRecipes] = useState([])
     const [selectedCategory, setSelectedCategory] = useState('all')
+    const [searchQuery, setSearchQuery] = useState('')
     let path = window.location.pathname === "/myRecipe" ? true : false
     let favItems = JSON.parse(localStorage.getItem("fav")) ?? []
-    const [isFavRecipe, setIsFavRecipe] = useState(false)
+    const [favoriteIds, setFavoriteIds] = useState(() => new Set(favItems.map(recipe => recipe._id)))
     const navigate=useNavigate()
-    console.log(allRecipes)
 
     useEffect(() => {
         setAllRecipes(Array.isArray(recipes) ? recipes : [])
     }, [recipes])
 
-    const filteredRecipes = allRecipes.filter(item =>
-        selectedCategory === 'all' || (item.category ?? 'dinner') === selectedCategory
-    )
+    const normalizedQuery = searchQuery.trim().toLowerCase()
+    const filteredRecipes = allRecipes.filter(item => {
+        const matchesCategory = selectedCategory === 'all' || (item.category ?? 'dinner') === selectedCategory
+        const searchableText = [
+            item.title,
+            item.instructions,
+            ...(Array.isArray(item.ingredients) ? item.ingredients : [item.ingredients])
+        ].filter(Boolean).join(' ').toLowerCase()
+
+        return matchesCategory && (!normalizedQuery || searchableText.includes(normalizedQuery))
+    })
 
     const onDelete = async (id) => {
         await axios.delete(`http://localhost:5000/recipe/${id}`)
@@ -38,17 +46,41 @@ export default function RecipeItems() {
         setAllRecipes(recipes => recipes.filter(recipe => recipe._id !== id))
         let filterItem = favItems.filter(recipe => recipe._id !== id)
         localStorage.setItem("fav", JSON.stringify(filterItem))
+        setFavoriteIds(prev => {
+            const next = new Set(prev)
+            next.delete(id)
+            return next
+        })
     }
 
     const favRecipe = (item) => {
         let filterItem = favItems.filter(recipe => recipe._id !== item._id)
         favItems = favItems.filter(recipe => recipe._id === item._id).length === 0 ? [...favItems, item] : filterItem
         localStorage.setItem("fav", JSON.stringify(favItems))
-        setIsFavRecipe(pre => !pre)
+        setFavoriteIds(prev => {
+            const next = new Set(prev)
+            if (next.has(item._id)) next.delete(item._id)
+            else next.add(item._id)
+            return next
+        })
     }
 
     return (
         <>
+            <div className="recipe-search">
+                <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(event) => setSearchQuery(event.target.value)}
+                    placeholder="Search recipes or ingredients"
+                    aria-label="Search recipes or ingredients"
+                />
+                {searchQuery && (
+                    <button type="button" onClick={() => setSearchQuery('')} aria-label="Clear recipe search">
+                        Clear
+                    </button>
+                )}
+            </div>
             <div className="recipe-filters" role="group" aria-label="Filter recipes by category">
                 {categories.map(category => (
                     <button
@@ -73,7 +105,7 @@ export default function RecipeItems() {
                                     <div className='icons'>
                                         <div className='timer'><BsStopwatchFill />{item.time}</div>
                                         {(!path) ? <FaHeart onClick={() => favRecipe(item)}
-                                            style={{ color: (favItems.some(res => res._id === item._id)) ? "red" : "" }} /> :
+                                            style={{ color: favoriteIds.has(item._id) ? "red" : "" }} /> :
                                             <div className='action'>
                                                 <Link to={`/editRecipe/${item._id}`} className="editIcon"><FaEdit /></Link>
                                                 <MdDelete onClick={() => onDelete(item._id)} className='deleteIcon' />

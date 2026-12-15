@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import profileImg from '../assets/profile.png'
 import { useLoaderData } from 'react-router-dom'
+import axios from 'axios'
 
 const parseQuantity = (quantity) => {
     const [whole, denominator] = quantity.split('/')
@@ -45,11 +46,55 @@ export default function RecipeDetails() {
     const recipe=useLoaderData()
     const baseServings = Number(recipe.servings) || 2
     const [servings, setServings] = useState(baseServings)
+    const [reviews, setReviews] = useState(recipe.reviews ?? [])
+    const [rating, setRating] = useState(0)
+    const [comment, setComment] = useState('')
+    const [reviewError, setReviewError] = useState('')
     const instructions = recipe.instructions.replace(/\s+(?:Serves \d+\.|Makes .*)$/i, '')
 
     useEffect(() => {
         setServings(baseServings)
-    }, [recipe._id, baseServings])
+        setReviews(recipe.reviews ?? [])
+    }, [recipe._id, baseServings, recipe.reviews])
+
+    useEffect(() => {
+        const user = JSON.parse(localStorage.getItem('user'))
+        if (!user) return
+        const existingReview = (recipe.reviews ?? []).find(review => review.user === user._id)
+        if (existingReview) {
+            setRating(existingReview.rating)
+            setComment(existingReview.comment ?? '')
+        }
+    }, [recipe._id, recipe.reviews])
+
+    const averageRating = reviews.length
+        ? (reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1)
+        : '0.0'
+
+    const submitReview = async (event) => {
+        event.preventDefault()
+        const token = localStorage.getItem('token')
+        if (!token) {
+            setReviewError('Please login to add a review.')
+            return
+        }
+        if (!rating) {
+            setReviewError('Select a rating from 1 to 5.')
+            return
+        }
+
+        try {
+            const response = await axios.post(
+                `http://localhost:5000/recipe/${recipe._id}/review`,
+                { rating, comment },
+                { headers: { authorization: `bearer ${token}` } }
+            )
+            setReviews(response.data.reviews ?? [])
+            setReviewError('')
+        } catch (error) {
+            setReviewError(error.response?.data?.message ?? 'Unable to submit review.')
+        }
+    }
 
   return (
    <>
@@ -78,6 +123,51 @@ export default function RecipeDetails() {
             </div>
             <div className='instructions'><h4>Instructions</h4><span>{instructions}</span></div>
         </div>
+        <section className="reviews-section" aria-label="Recipe ratings and reviews">
+            <div className="reviews-summary">
+                <h3>Ratings & Reviews</h3>
+                <p><strong>{averageRating}</strong> / 5 ({reviews.length} review{reviews.length === 1 ? '' : 's'})</p>
+            </div>
+            <form className="review-form" onSubmit={submitReview}>
+                <fieldset>
+                    <legend>Your rating</legend>
+                    {[1, 2, 3, 4, 5].map(star => (
+                        <button
+                            key={star}
+                            type="button"
+                            className={star <= rating ? 'star selected' : 'star'}
+                            aria-label={`Rate ${star} star${star === 1 ? '' : 's'}`}
+                            aria-pressed={star <= rating}
+                            onClick={() => setRating(star)}
+                        >
+                            &#9733;
+                        </button>
+                    ))}
+                </fieldset>
+                <textarea
+                    value={comment}
+                    maxLength="500"
+                    onChange={event => setComment(event.target.value)}
+                    placeholder="Share your experience..."
+                    aria-label="Review comment"
+                />
+                <button type="submit" className="review-submit">Submit review</button>
+                {reviewError && <p className="review-error">{reviewError}</p>}
+            </form>
+            <div className="review-list">
+                {reviews.length === 0 ? (
+                    <p>No reviews yet. Be the first to review this recipe.</p>
+                ) : reviews.map((review, index) => (
+                    <article className="review-item" key={review._id ?? index}>
+                        <div className="review-meta">
+                            <strong>{review.email}</strong>
+                            <span>{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</span>
+                        </div>
+                        {review.comment && <p>{review.comment}</p>}
+                    </article>
+                ))}
+            </div>
+        </section>
     </div>
    </>
   )
