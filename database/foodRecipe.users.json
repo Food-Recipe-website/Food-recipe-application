@@ -1,0 +1,42 @@
+[{
+  "_id": {
+    "$oid": "6b2010d6d1c2c038967f4c8e"
+  },
+  "email": "vani@gmail.com",
+  "password": "$2b$10$Jzn9ukualcB1DBmDustXRekDTGKSPF3hnGXIlg0qDwMSiU1MR3Pk2",
+  "createdAt": {
+    "$date": "2026-12-14T15:52:54.446Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T15:52:54.446Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b201562dabbcec89c6aca22"
+  },
+  "email": "harikrishna@gmail.com",
+  "password": "$2b$10$j8Tq/IK9W8HOKDqtL9gykOKLFUTlVrCQ9AGQOernxja9.aCyzcU7m",
+  "createdAt": {
+    "$date": "2026-12-14T16:12:18.048Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:12:18.048Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b20198cdabbcec89c6aca70"
+  },
+  "email": "rajamma@gmail.com",
+  "password": "$2b$10$Cq.XYKjf20qmal3gK5/uf.w1ct0i2CSWLnQP2DJbWFJzEdNDWkAYa",
+  "createdAt": {
+    "$date": "2026-12-14T16:30:04.399Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-14T16:30:04.399Z"
+  },
+  "__v": 0
+}]
