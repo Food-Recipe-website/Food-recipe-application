@@ -10,16 +10,37 @@ export default function AddFoodRecipe() {
         setRecipeData(pre => ({ ...pre, [e.target.name]: val }))
     }
     const onHandleSubmit = async (e) => {
-        e.preventDefault()
-        console.log(recipeData)
-        await axios.post("https://food-recipe-application-j2zt.onrender.com/recipe", recipeData,{
-            headers:{
-                'Content-Type':'multipart/form-data',
-                'authorization':'bearer '+localStorage.getItem("token")
+    e.preventDefault();
+
+    try {
+        const formData = new FormData();
+
+        Object.keys(recipeData).forEach((key) => {
+            if (key === "ingredients") {
+                formData.append(key, JSON.stringify(recipeData[key]));
+            } else {
+                formData.append(key, recipeData[key]);
             }
-        })
-            .then(() => navigate("/"))
+        });
+
+        const response = await axios.post(
+            "https://food-recipe-application-j2zt.onrender.com/recipe",
+            formData,
+            {
+                headers: {
+                    authorization: 'bearer ' + localStorage.getItem("token")
+                }
+            }
+        );
+
+        console.log("Recipe added:", response.data);
+        alert("Recipe added successfully!");
+        navigate("/");
+    } catch (error) {
+        console.error("Add Recipe Error:", error.response?.data || error.message);
+        alert(error.response?.data?.message || error.message);
     }
+};
     return (
         <>
             <div className='container'>
