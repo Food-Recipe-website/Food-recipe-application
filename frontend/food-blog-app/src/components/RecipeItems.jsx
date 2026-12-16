@@ -33,7 +33,7 @@ export default function RecipeItems() {
     )
 
     const onDelete = async (id) => {
-        await axios.delete(`http://localhost:5000/recipe/${id}`)
+        await axios.delete(`http://https://food-recipe-application.onrender.com/recipe/${id}`)
             .then((res) => console.log(res))
         setAllRecipes(recipes => recipes.filter(recipe => recipe._id !== id))
         let filterItem = favItems.filter(recipe => recipe._id !== id)
@@ -66,7 +66,7 @@ export default function RecipeItems() {
                     filteredRecipes.map((item, index) => {
                         return (
                             <div key={item._id ?? index} className='card'onDoubleClick={()=>navigate(`/recipe/${item._id}`)}>
-                                <img src={`http://localhost:5000/images/${item.coverImage}`} width="120px" height="100px"></img>
+                                <img src={`http://https://food-recipe-application.onrender.com/images/${item.coverImage}`} width="120px" height="100px"></img>
                                 <div className='card-body'>
                                     <div className='title'>{item.title}</div>
                                     <div className="category-badge">{categories.find(category => category.value === (item.category ?? 'dinner'))?.label ?? 'Dinner'}</div>
