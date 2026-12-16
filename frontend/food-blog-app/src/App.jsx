@@ -11,7 +11,7 @@ import RecipeDetails from './pages/RecipeDetails'
 
 const getAllRecipes=async()=>{
   let allRecipes=[]
-  await axios.get('https://food-recipe-application.onrender.com/recipe').then(res=>{
+  await axios.get('https://food-recipe-application-j2zt.onrender.com/recipe').then(res=>{
     allRecipes=res.data
   })
   return allRecipes
