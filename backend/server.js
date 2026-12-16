@@ -10,7 +10,10 @@ const PORT = process.env.PORT || 3000
 
 
 app.use(cors({
-    origin: "https://food-recipe-application-frontend-git-main-pallavennela88-9740.vercel.app"
+    origin: [
+        "https://food-recipe-application-1.onrender.com",
+        "https://food-recipe-application-frontend-git-main-pallavennela88-9740.vercel.app"
+    ]
 }))
 
 app.use(express.json())
