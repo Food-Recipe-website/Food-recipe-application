@@ -11,6 +11,7 @@ export default function AddFoodRecipe() {
     }
     const onHandleSubmit = async (e) => {
     e.preventDefault();
+            alert("Submit button clicked!");
 
     try {
         const formData = new FormData();
