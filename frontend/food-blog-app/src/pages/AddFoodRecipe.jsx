@@ -82,10 +82,17 @@ const onHandleSubmit = async (e) => {
                         <label>Instructions</label>
                         <textarea type="text" className='input-textarea' name="instructions" rows="5" onChange={onHandleChange}></textarea>
                     </div>
-                    <div className='form-control'>
-                        <label>Recipe Image</label>
-                        <input type="file" className='input' name="file" onChange={onHandleChange}></input>
-                    </div>
+                   <div className='form-control'>
+    <label>Recipe Image</label>
+    <input
+        type="file"
+        className="input"
+        name="file"
+        accept="image/*"
+        onChange={onHandleChange}
+        required
+    />
+</div>
                     <button type="submit">Add Recipe</button>
                 </form>
             </div>
