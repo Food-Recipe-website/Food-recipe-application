@@ -5,12 +5,15 @@ const multer  = require('multer')
 const cloudinary = require("../config/cloudinary");
 const { CloudinaryStorage } = require("multer-storage-cloudinary");
 
-const storage = new CloudinaryStorage({
-    cloudinary: cloudinary,
-    params: {
-        folder: "food-recipes",
-        allowed_formats: ["jpg", "jpeg", "png", "webp"],
-        public_id: (req, file) => Date.now() + "-" + file.fieldname
+const multer = require("multer");
+const path = require("path");
+
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        cb(null, "public/images");
+    },
+    filename: (req, file, cb) => {
+        cb(null, Date.now() + "-" + file.originalname);
     }
 });
 
