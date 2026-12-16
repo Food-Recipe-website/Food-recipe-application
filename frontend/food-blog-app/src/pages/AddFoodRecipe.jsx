@@ -6,9 +6,26 @@ export default function AddFoodRecipe() {
     const [recipeData, setRecipeData] = useState({ servings: 2, category: "dinner" })
     const navigate = useNavigate()
     const onHandleChange = (e) => {
-        let val = (e.target.name === "ingredients") ? e.target.value.split(",") : (e.target.name === "file") ? e.target.files[0] : (e.target.name === "servings") ? Number(e.target.value) : e.target.value
-        setRecipeData(pre => ({ ...pre, [e.target.name]: val }))
+    const { name, value, files } = e.target;
+
+    let val;
+
+    if (name === "file") {
+        val = files[0];
+        console.log("Selected file:", val);
+    } else if (name === "ingredients") {
+        val = value.split(",");
+    } else if (name === "servings") {
+        val = Number(value);
+    } else {
+        val = value;
     }
+
+    setRecipeData(pre => ({
+        ...pre,
+        [name]: val
+    }));
+};
 const onHandleSubmit = async (e) => {
     e.preventDefault();
 
