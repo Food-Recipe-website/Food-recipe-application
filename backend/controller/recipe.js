@@ -1,17 +1,21 @@
 const Recipes=require("../models/recipe")
 const multer  = require('multer')
 
-const storage = multer.diskStorage({
-    destination: function (req, file, cb) {
-      cb(null, './public/images')
-    },
-    filename: function (req, file, cb) {
-      const filename = Date.now() + '-' + file.fieldname
-      cb(null, filename)
+
+const cloudinary = require("../config/cloudinary");
+const { CloudinaryStorage } = require("multer-storage-cloudinary");
+
+const storage = new CloudinaryStorage({
+    cloudinary: cloudinary,
+    params: {
+        folder: "food-recipes",
+        allowed_formats: ["jpg", "jpeg", "png", "webp"],
+        public_id: (req, file) => Date.now() + "-" + file.fieldname
     }
-  })
-  
-  const upload = multer({ storage: storage })
+});
+
+const upload = multer({ storage: storage });
+
 
 const getRecipes=async(req,res)=>{
     const recipes=await Recipes.find()
