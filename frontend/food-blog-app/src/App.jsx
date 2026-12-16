@@ -33,18 +33,25 @@ const getFavRecipes=async()=>{
     .filter(Boolean)
 }
 
-const getRecipe=async({params})=>{
+
+const getRecipe = async ({ params }) => {
   let recipe;
-  await axios.get(`https://food-recipe-application.onrender.com/recipe/${params.id}`)
-  .then(res=>recipe=res.data)
 
-  await axios.get(`https://food-recipe-application.onrender.com/user/${recipe.createdBy}`)
-  .then(res=>{
-    recipe={...recipe,email:res.data.email}
-  })
+  await axios.get(
+    `https://food-recipe-application-j2zt.onrender.com/recipe/${params.id}`
+  ).then(res => {
+    recipe = res.data;
+  });
 
-  return recipe
-}
+  await axios.get(
+    `https://food-recipe-application-j2zt.onrender.com/user/${recipe.createdBy}`
+  ).then(res => {
+    recipe = { ...recipe, email: res.data.email };
+  });
+
+  return recipe;
+};
+
 
 const router=createBrowserRouter([
   {path:"/",element:<MainNavigation/>,children:[
