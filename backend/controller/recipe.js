@@ -27,21 +27,53 @@ const getRecipe=async(req,res)=>{
     res.json(recipe)
 }
 
-const addRecipe=async(req,res)=>{
-    console.log(req.user)
-    const {title,ingredients,instructions,time}=req.body 
 
-    if(!title || !ingredients || !instructions)
-    {
-        res.json({message:"Required fields can't be empty"})
+const addRecipe = async (req, res) => {
+    try {
+        console.log("User:", req.user);
+        console.log("Body:", req.body);
+        console.log("Uploaded file:", req.file);
+
+        const { title, ingredients, instructions, time, servings, category } = req.body;
+
+        if (!title || !ingredients || !instructions) {
+            return res.status(400).json({
+                message: "Required fields can't be empty"
+            });
+        }
+
+        if (!req.file) {
+            return res.status(400).json({
+                message: "Please upload a recipe image"
+            });
+        }
+
+        const parsedIngredients = typeof ingredients === "string"
+            ? JSON.parse(ingredients)
+            : ingredients;
+
+        const newRecipe = await Recipes.create({
+            title,
+            ingredients: parsedIngredients,
+            instructions,
+            time,
+            servings,
+            category,
+            coverImage: req.file.path,
+            createdBy: req.user.id
+        });
+
+        return res.status(201).json(newRecipe);
+
+    } catch (err) {
+        console.error("Add Recipe Error:", err);
+
+        return res.status(500).json({
+            message: err.message
+        });
     }
+};
 
-    const newRecipe=await Recipes.create({
-        title,ingredients,instructions,time,coverImage:req.file.path,
-        createdBy:req.user.id
-    })
-   return res.json(newRecipe)
-}
 
 const editRecipe=async(req,res)=>{
     const {title,ingredients,instructions,time}=req.body 
