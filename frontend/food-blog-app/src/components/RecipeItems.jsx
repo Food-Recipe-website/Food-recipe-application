@@ -66,8 +66,16 @@ export default function RecipeItems() {
                     filteredRecipes.map((item, index) => {
                         return (
                             <div key={item._id ?? index} className='card'onDoubleClick={()=>navigate(`/recipe/${item._id}`)}>
-                                <img src={`https://food-recipe-application-j2zt.onrender.com/images/${item.coverImage}`} width="120px" height="100px"></img>
-                                <div className='card-body'>
+<img
+    src={
+        item.coverImage?.startsWith("http")
+            ? item.coverImage
+            : `https://food-recipe-application-j2zt.onrender.com/images/${item.coverImage}`
+    }
+    width="120px"
+    height="100px"
+    alt={item.title}
+/>                                <div className='card-body'>
                                     <div className='title'>{item.title}</div>
                                     <div className="category-badge">{categories.find(category => category.value === (item.category ?? 'dinner'))?.label ?? 'Dinner'}</div>
                                     <div className='icons'>
