@@ -9,36 +9,43 @@ export default function AddFoodRecipe() {
         let val = (e.target.name === "ingredients") ? e.target.value.split(",") : (e.target.name === "file") ? e.target.files[0] : (e.target.name === "servings") ? Number(e.target.value) : e.target.value
         setRecipeData(pre => ({ ...pre, [e.target.name]: val }))
     }
-    const onHandleSubmit = async (e) => {
+const onHandleSubmit = async (e) => {
     e.preventDefault();
-            alert("Submit button clicked!");
 
     try {
+        if (!recipeData.file) {
+            alert("Please select a recipe image!");
+            return;
+        }
+
         const formData = new FormData();
 
-        Object.keys(recipeData).forEach((key) => {
-            if (key === "ingredients") {
-                formData.append(key, JSON.stringify(recipeData[key]));
-            } else {
-                formData.append(key, recipeData[key]);
-            }
-        });
+        formData.append("title", recipeData.title || "");
+        formData.append("time", recipeData.time || "");
+        formData.append("servings", recipeData.servings);
+        formData.append("category", recipeData.category);
+        formData.append("ingredients", JSON.stringify(recipeData.ingredients || []));
+        formData.append("instructions", recipeData.instructions || "");
+        formData.append("file", recipeData.file);
+
+        console.log("Selected image:", formData.get("file"));
 
         const response = await axios.post(
             "https://food-recipe-application-j2zt.onrender.com/recipe",
             formData,
             {
                 headers: {
-                    authorization: 'bearer ' + localStorage.getItem("token")
+                    authorization: "bearer " + localStorage.getItem("token")
                 }
             }
         );
 
-        console.log("Recipe added:", response.data);
+        console.log(response.data);
         alert("Recipe added successfully!");
         navigate("/");
+
     } catch (error) {
-        console.error("Add Recipe Error:", error.response?.data || error.message);
+        console.error("Upload error:", error.response?.data || error.message);
         alert(error.response?.data?.message || error.message);
     }
 };
