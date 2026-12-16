@@ -33,7 +33,7 @@ export default function RecipeItems() {
     )
 
     const onDelete = async (id) => {
-        await axios.delete(`https://food-recipe-application.onrender.com/recipe/${id}`)
+        await axios.delete(`https://food-recipe-application-j2zt.onrender.com/recipe/${id}`)
             .then((res) => console.log(res))
         setAllRecipes(recipes => recipes.filter(recipe => recipe._id !== id))
         let filterItem = favItems.filter(recipe => recipe._id !== id)
