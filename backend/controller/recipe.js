@@ -1,10 +1,4 @@
-const Recipes=require("../models/recipe")
-const multer  = require('multer')
-
-
-const cloudinary = require("../config/cloudinary");
-const { CloudinaryStorage } = require("multer-storage-cloudinary");
-
+const Recipes = require("../models/recipe");
 const multer = require("multer");
 const path = require("path");
 
