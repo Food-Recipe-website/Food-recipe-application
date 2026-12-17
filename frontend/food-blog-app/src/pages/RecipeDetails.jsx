@@ -5,6 +5,7 @@ import { useLoaderData } from 'react-router-dom'
 import { getImageUrl } from '../api'
 import { API_BASE_URL } from '../api'
 import { FaStar } from 'react-icons/fa6'
+import { getEditableRecipeSteps, heatLevels } from '../utils/recipeSteps'
 
 const parseQuantity = (quantity) => {
     const [whole, denominator] = quantity.split('/')
@@ -62,7 +63,9 @@ export default function RecipeDetails() {
     const [isSavingRating, setIsSavingRating] = useState(false)
     const postedCommentRef = useRef(null)
     const token = localStorage.getItem('token')
-    const instructions = recipe.instructions.replace(/\s+(?:Serves \d+\.|Makes .*)$/i, '')
+    const instructions = String(recipe.instructions ?? '').replace(/\s+(?:Serves \d+\.|Makes .*)$/i, '')
+    const hasDetailedSteps = Array.isArray(recipe.steps) && recipe.steps.length > 0
+    const recipeSteps = hasDetailedSteps ? recipe.steps : getEditableRecipeSteps([], instructions)
 
     useEffect(() => {
         setServings(baseServings)
@@ -173,8 +176,32 @@ export default function RecipeDetails() {
                 ))}</ul>
             </section>
             <section className='instructions recipe-detail-panel'>
-                <h4>Instructions</h4>
-                <p>{instructions}</p>
+                <h4>Step-by-step instructions</h4>
+                {!hasDetailedSteps && (
+                    <p className="recipe-steps-missing">
+                        Detailed cooking times and heat levels have not been added to this recipe yet.
+                    </p>
+                )}
+                <ol className="recipe-instruction-steps">
+                    {recipeSteps.map((step, index) => {
+                        const heatLabel = heatLevels.find(level => level.value === step.heatLevel)?.label
+                        return (
+                            <li key={`${recipe._id}-step-${index}`}>
+                                <span className="recipe-instruction-number">{index + 1}</span>
+                                <div className="recipe-instruction-content">
+                                    {hasDetailedSteps && (
+                                        <div className="recipe-step-details">
+                                            <span>{step.durationMinutes} min</span>
+                                            <span>{heatLabel}</span>
+                                            {step.heatLevel === 'oven' && <span>{step.temperatureC}°C</span>}
+                                        </div>
+                                    )}
+                                    <p>{step.instruction}</p>
+                                </div>
+                            </li>
+                        )
+                    })}
+                </ol>
             </section>
         </div>
         <section className="recipe-interactions" aria-label="Recipe feedback">

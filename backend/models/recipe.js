@@ -1,5 +1,28 @@
 const mongoose=require("mongoose")
 
+const recipeStepSchema = mongoose.Schema({
+    instruction: {
+        type: String,
+        required: true,
+        trim: true
+    },
+    durationMinutes: {
+        type: Number,
+        required: true,
+        min: 1
+    },
+    heatLevel: {
+        type: String,
+        required: true,
+        enum: ["no-cook", "low", "medium", "high", "oven"]
+    },
+    temperatureC: {
+        type: Number,
+        min: 50,
+        max: 300
+    }
+}, { _id: false })
+
 const recipeSchema=mongoose.Schema({
     title:{
         type:String,
@@ -12,6 +35,10 @@ const recipeSchema=mongoose.Schema({
     instructions:{
         type:String,
         required:true
+    },
+    steps:{
+        type:[recipeStepSchema],
+        default:[]
     },
     time:{
         type:String,

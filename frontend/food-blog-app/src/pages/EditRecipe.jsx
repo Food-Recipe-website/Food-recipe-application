@@ -1,16 +1,17 @@
 import axios from 'axios'
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { API_BASE_URL } from '../api'
+import { createEmptyRecipeStep, formatRecipeInstructions, getEditableRecipeSteps, heatLevels } from '../utils/recipeSteps'
 
 export default function EditRecipe() {
     const [recipeData, setRecipeData] = useState({
         title: "",
         time: "",
         ingredients: "",
-        instructions: "",
         servings: 2,
-        category: "dinner"
+        category: "dinner",
+        steps: [createEmptyRecipeStep()]
     })
     const navigate = useNavigate()
     const{id}=useParams()
@@ -22,11 +23,11 @@ export default function EditRecipe() {
                 let res=response.data
                 setRecipeData({
                     title:res.title,
-                    ingredients:res.ingredients.join(","),
-                    instructions:res.instructions,
-                    time:res.time,
+                    ingredients:res.ingredients.join(", "),
+                    time:res.time ?? "",
                     servings:res.servings ?? 2,
-                    category:res.category ?? "dinner"
+                    category:res.category ?? "dinner",
+                    steps:getEditableRecipeSteps(res.steps, res.instructions)
                 })
             })
         }
@@ -34,31 +35,77 @@ export default function EditRecipe() {
     },[id])
 
     const onHandleChange = (e) => {
-        let val = (e.target.name === "ingredients") ? e.target.value.split(",") : (e.target.name === "file") ? e.target.files[0] : (e.target.name === "servings") ? Number(e.target.value) : e.target.value
+        let val = (e.target.name === "file") ? e.target.files[0] : (e.target.name === "servings") ? Number(e.target.value) : e.target.value
         setRecipeData(pre => ({ ...pre, [e.target.name]: val }))
     }
+
+    const updateStep = (index, field, value) => {
+        setRecipeData(previous => ({
+            ...previous,
+            steps: previous.steps.map((step, stepIndex) =>
+                stepIndex === index ? { ...step, [field]: value } : step
+            )
+        }))
+    }
+
+    const addStep = () => {
+        setRecipeData(previous => ({
+            ...previous,
+            steps: [...previous.steps, createEmptyRecipeStep()]
+        }))
+    }
+
+    const removeStep = (index) => {
+        setRecipeData(previous => ({
+            ...previous,
+            steps: previous.steps.filter((_, stepIndex) => stepIndex !== index)
+        }))
+    }
+
     const onHandleSubmit = async (e) => {
         e.preventDefault()
-        console.log(recipeData)
-        await axios.put(`${API_BASE_URL}/recipe/${id}`, recipeData,{
-            headers:{
-                'Content-Type':'multipart/form-data',
-                'authorization':'bearer '+localStorage.getItem("token")
-            }
-        })
-            .then(() => navigate("/myRecipe"))
+
+        try {
+            const steps = recipeData.steps.map(step => ({
+                instruction: step.instruction.trim(),
+                durationMinutes: Number(step.durationMinutes),
+                heatLevel: step.heatLevel,
+                ...(step.heatLevel === 'oven' ? { temperatureC: Number(step.temperatureC) } : {})
+            }))
+            const formData = new FormData()
+            formData.append("title", recipeData.title)
+            formData.append("time", recipeData.time)
+            formData.append("servings", recipeData.servings)
+            formData.append("category", recipeData.category)
+            const ingredients = Array.isArray(recipeData.ingredients)
+                ? recipeData.ingredients
+                : String(recipeData.ingredients).split(",").map(ingredient => ingredient.trim()).filter(Boolean)
+            formData.append("ingredients", JSON.stringify(ingredients))
+            formData.append("steps", JSON.stringify(steps))
+            formData.append("instructions", formatRecipeInstructions(steps))
+            if (recipeData.file) formData.append("file", recipeData.file)
+
+            await axios.put(`${API_BASE_URL}/recipe/${id}`, formData, {
+                headers: {
+                    authorization: 'bearer ' + localStorage.getItem("token")
+                }
+            })
+            navigate("/myRecipe")
+        } catch (error) {
+            alert(error.response?.data?.message || error.message)
+        }
     }
+
     return (
-        <>
-            <div className='container'>
-                <form className='form' onSubmit={onHandleSubmit}>
+            <div className='container recipe-form-container'>
+                <form className='form recipe-form' onSubmit={onHandleSubmit}>
                     <div className='form-control'>
                         <label>Title</label>
-                        <input type="text" className='input' name="title" onChange={onHandleChange} value={recipeData.title}></input>
+                        <input type="text" className='input' name="title" onChange={onHandleChange} value={recipeData.title} required />
                     </div>
                     <div className='form-control'>
-                        <label>Time</label>
-                        <input type="text" className='input' name="time" onChange={onHandleChange} value={recipeData.time}></input>
+                        <label>Total time</label>
+                        <input type="text" className='input' name="time" placeholder="e.g. 35 minutes" onChange={onHandleChange} value={recipeData.time} />
                     </div>
                     <div className='form-control'>
                         <label htmlFor="servings">Servings</label>
@@ -75,19 +122,73 @@ export default function EditRecipe() {
                     </div>
                     <div className='form-control'>
                         <label>Ingredients</label>
-                        <textarea type="text" className='input-textarea' name="ingredients" rows="5" onChange={onHandleChange} value={recipeData.ingredients}></textarea>
+                        <textarea className='input-textarea' name="ingredients" rows="5" onChange={onHandleChange} value={recipeData.ingredients} required />
                     </div>
+                    <fieldset className="recipe-steps-editor">
+                        <legend>Cooking steps</legend>
+                        <p className="recipe-form-hint">Add what to do, how many minutes, and the heat for every step.</p>
+                        {recipeData.steps.map((step, index) => (
+                            <fieldset className="recipe-step-editor" key={index}>
+                                <div className="recipe-step-editor-heading">
+                                    <span className="recipe-step-number-label">Step {index + 1}</span>
+                                    <button type="button" className="recipe-step-remove" onClick={() => removeStep(index)} disabled={recipeData.steps.length === 1}>
+                                        Remove
+                                    </button>
+                                </div>
+                                <label className="recipe-step-instruction">
+                                    What to do
+                                    <textarea
+                                        rows="3"
+                                        value={step.instruction}
+                                        onChange={event => updateStep(index, 'instruction', event.target.value)}
+                                        placeholder="Describe this cooking step"
+                                        required
+                                    />
+                                </label>
+                                <div className="recipe-step-meta">
+                                    <label>
+                                        Cook time (minutes)
+                                        <input
+                                            type="number"
+                                            min="1"
+                                            step="1"
+                                            value={step.durationMinutes}
+                                            onChange={event => updateStep(index, 'durationMinutes', event.target.value)}
+                                            required
+                                        />
+                                    </label>
+                                    <label>
+                                        Heat
+                                        <select value={step.heatLevel} onChange={event => updateStep(index, 'heatLevel', event.target.value)} required>
+                                            <option value="">Choose heat</option>
+                                            {heatLevels.map(level => <option key={level.value} value={level.value}>{level.label}</option>)}
+                                        </select>
+                                    </label>
+                                    {step.heatLevel === 'oven' && (
+                                        <label>
+                                            Oven temperature (°C)
+                                            <input
+                                                type="number"
+                                                min="50"
+                                                max="300"
+                                                step="1"
+                                                value={step.temperatureC}
+                                                onChange={event => updateStep(index, 'temperatureC', event.target.value)}
+                                                required
+                                            />
+                                        </label>
+                                    )}
+                                </div>
+                            </fieldset>
+                        ))}
+                        <button type="button" className="recipe-step-add" onClick={addStep}>+ Add another step</button>
+                    </fieldset>
                     <div className='form-control'>
-                        <label>Instructions</label>
-                        <textarea type="text" className='input-textarea' name="instructions" rows="5" onChange={onHandleChange} value={recipeData.instructions}></textarea>
+                        <label>Replace recipe image (optional)</label>
+                        <input type="file" className='input' name="file" accept="image/*" onChange={onHandleChange} />
                     </div>
-                    <div className='form-control'>
-                        <label>Recipe Image</label>
-                        <input type="file" className='input' name="file" onChange={onHandleChange}></input>
-                    </div>
-                    <button type="submit">Edit Recipe</button>
+                    <button type="submit" className="recipe-form-submit">Save Recipe</button>
                 </form>
             </div>
-        </>
     )
 }

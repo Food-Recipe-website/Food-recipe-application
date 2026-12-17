@@ -17,6 +17,53 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage: storage });
 
+const normalizeRecipeSteps = (value) => {
+    let steps = value
+    if (typeof value === "string") {
+        try {
+            steps = JSON.parse(value)
+        } catch {
+            return { error: "Cooking steps must be valid JSON" }
+        }
+    }
+
+    if (!Array.isArray(steps) || steps.length === 0) {
+        return { error: "Add at least one cooking step" }
+    }
+
+    const normalizedSteps = []
+    for (const [index, step] of steps.entries()) {
+        const instruction = typeof step?.instruction === "string" ? step.instruction.trim() : ""
+        const durationMinutes = Number(step?.durationMinutes)
+        const heatLevel = step?.heatLevel
+        const temperatureC = step?.temperatureC === undefined || step?.temperatureC === ""
+            ? undefined
+            : Number(step.temperatureC)
+
+        if (!instruction) {
+            return { error: `Add instructions for step ${index + 1}` }
+        }
+        if (!Number.isInteger(durationMinutes) || durationMinutes < 1) {
+            return { error: `Enter a cooking time in minutes for step ${index + 1}` }
+        }
+        if (!["no-cook", "low", "medium", "high", "oven"].includes(heatLevel)) {
+            return { error: `Choose a heat level for step ${index + 1}` }
+        }
+        if (heatLevel === "oven" && (!Number.isInteger(temperatureC) || temperatureC < 50 || temperatureC > 300)) {
+            return { error: `Enter an oven temperature from 50 to 300°C for step ${index + 1}` }
+        }
+
+        normalizedSteps.push({
+            instruction,
+            durationMinutes,
+            heatLevel,
+            ...(heatLevel === "oven" ? { temperatureC } : {})
+        })
+    }
+
+    return { steps: normalizedSteps }
+}
+
 
 const getRecipes=async(req,res)=>{
     const recipes=await Recipes.find()
@@ -173,12 +220,31 @@ const addRecipe = async (req, res) => {
         console.log("Body:", req.body);
         console.log("Uploaded file:", req.file);
 
-        const { title, ingredients, instructions, time, servings, category } = req.body;
+        const { title, ingredients, instructions, time, servings, category, steps } = req.body;
 
         if (!title || !ingredients || !instructions) {
             return res.status(400).json({
                 message: "Required fields can't be empty"
             });
+        }
+
+        let parsedIngredients
+        try {
+            parsedIngredients = typeof ingredients === "string" ? JSON.parse(ingredients) : ingredients
+        } catch {
+            return res.status(400).json({ message: "Ingredients must be a valid list" })
+        }
+        if (!Array.isArray(parsedIngredients) || parsedIngredients.length === 0) {
+            return res.status(400).json({ message: "Add at least one ingredient" })
+        }
+
+        let parsedSteps = []
+        if (steps !== undefined) {
+            const result = normalizeRecipeSteps(steps)
+            if (result.error) {
+                return res.status(400).json({ message: result.error })
+            }
+            parsedSteps = result.steps
         }
 
         if (!req.file) {
@@ -187,14 +253,11 @@ const addRecipe = async (req, res) => {
             });
         }
 
-        const parsedIngredients = typeof ingredients === "string"
-            ? JSON.parse(ingredients)
-            : ingredients;
-
         const newRecipe = await Recipes.create({
             title,
             ingredients: parsedIngredients,
             instructions,
+            steps: parsedSteps,
             time,
             servings,
             category,
@@ -215,20 +278,53 @@ const addRecipe = async (req, res) => {
 
 
 const editRecipe=async(req,res)=>{
-    const {title,ingredients,instructions,time}=req.body 
-    let recipe=await Recipes.findById(req.params.id)
-
-    try{
-        if(recipe){
-            let coverImage = req.file?.path || recipe.coverImage;
-            await Recipes.findByIdAndUpdate(req.params.id,{...req.body,coverImage},{new:true})
-            res.json({title,ingredients,instructions,time})
+    try {
+        const recipe = await Recipes.findById(req.params.id)
+        if (!recipe) {
+            return res.status(404).json({ message: "Recipe not found" })
         }
+
+        const updates = {}
+        for (const field of ["title", "instructions", "time", "servings", "category"]) {
+            if (req.body[field] !== undefined) updates[field] = req.body[field]
+        }
+
+        if (req.body.ingredients !== undefined) {
+            try {
+                updates.ingredients = typeof req.body.ingredients === "string"
+                    ? JSON.parse(req.body.ingredients)
+                    : req.body.ingredients
+            } catch {
+                return res.status(400).json({ message: "Ingredients must be a valid list" })
+            }
+            if (!Array.isArray(updates.ingredients) || updates.ingredients.length === 0) {
+                return res.status(400).json({ message: "Add at least one ingredient" })
+            }
+        }
+
+        if (req.body.steps !== undefined) {
+            const result = normalizeRecipeSteps(req.body.steps)
+            if (result.error) {
+                return res.status(400).json({ message: result.error })
+            }
+            updates.steps = result.steps
+            updates.instructions = result.steps
+                .map((step, index) => `${index + 1}. ${step.instruction}`)
+                .join("\n")
+        }
+
+        if (req.file) updates.coverImage = req.file.path
+
+        const updatedRecipe = await Recipes.findByIdAndUpdate(
+            recipe._id,
+            { $set: updates },
+            { new: true, runValidators: true }
+        )
+        return res.json(updatedRecipe)
+    } catch (error) {
+        console.error("Edit recipe error:", error)
+        return res.status(500).json({ message: "Unable to update recipe" })
     }
-    catch(err){
-        return res.status(404).json({message:err})
-    }
-    
 }
 const deleteRecipe=async(req,res)=>{
     try{
