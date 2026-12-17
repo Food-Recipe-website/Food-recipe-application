@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLoaderData, useNavigate } from 'react-router-dom'
 import { BsStopwatchFill } from "react-icons/bs";
 import { FaHeart } from "react-icons/fa6";
-import { FaEdit } from "react-icons/fa";
+import { FaEdit, FaSearch } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
 import axios from 'axios';
 import { API_BASE_URL, getImageUrl } from '../api'
@@ -20,19 +20,22 @@ export default function RecipeItems() {
     const recipes = useLoaderData()
     const [allRecipes, setAllRecipes] = useState([])
     const [selectedCategory, setSelectedCategory] = useState('all')
+    const [searchQuery, setSearchQuery] = useState('')
     let path = window.location.pathname === "/myRecipe" ? true : false
     let favItems = JSON.parse(localStorage.getItem("fav")) ?? []
     const [isFavRecipe, setIsFavRecipe] = useState(false)
     const navigate=useNavigate()
-    console.log(allRecipes)
-
     useEffect(() => {
         setAllRecipes(Array.isArray(recipes) ? recipes : [])
     }, [recipes])
 
-    const filteredRecipes = allRecipes.filter(item =>
-        selectedCategory === 'all' || (item.category ?? 'dinner') === selectedCategory
-    )
+    const normalizedSearch = searchQuery.trim().toLowerCase()
+    const filteredRecipes = allRecipes.filter(item => {
+        const matchesCategory = selectedCategory === 'all' || (item.category ?? 'dinner') === selectedCategory
+        const ingredients = Array.isArray(item.ingredients) ? item.ingredients.join(' ') : ''
+        const searchableText = `${item.title ?? ''} ${ingredients}`.toLowerCase()
+        return matchesCategory && searchableText.includes(normalizedSearch)
+    })
 
     const onDelete = async (id) => {
         await axios.delete(`${API_BASE_URL}/recipe/${id}`)
@@ -51,6 +54,23 @@ export default function RecipeItems() {
 
     return (
         <>
+            <div className="recipe-search-wrap">
+                <div className="recipe-search-box">
+                    <FaSearch aria-hidden="true" />
+                    <input
+                        type="search"
+                        aria-label="Search recipes by name or ingredient"
+                        placeholder="Search recipes or ingredients"
+                        value={searchQuery}
+                        onChange={event => setSearchQuery(event.target.value)}
+                    />
+                    {searchQuery && (
+                        <button type="button" className="recipe-search-clear" onClick={() => setSearchQuery('')}>
+                            Clear
+                        </button>
+                    )}
+                </div>
+            </div>
             <div className="recipe-filters" role="group" aria-label="Filter recipes by category">
                 {categories.map(category => (
                     <button
@@ -96,7 +116,9 @@ export default function RecipeItems() {
                         )
                     })
                 }
-            </div> : <p className="empty-recipes">No recipes in this category yet.</p>}
+            </div> : <p className="empty-recipes">
+                {normalizedSearch ? `No recipes found for “${searchQuery.trim()}”.` : "No recipes in this category yet."}
+            </p>}
         </>
     )
 }

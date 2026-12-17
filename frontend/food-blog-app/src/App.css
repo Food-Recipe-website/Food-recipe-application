@@ -146,6 +146,62 @@ section{
   gap: 0.5rem;
 }
 
+.recipe-search-wrap{
+  width: min(520px, 80%);
+  margin: 0 auto 1rem;
+}
+
+.recipe-search-box{
+  min-height: 48px;
+  padding: 0 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border: 1px solid #d9e1d9;
+  border-radius: 12px;
+  background: #fff;
+  color: #638073;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.recipe-search-box:focus-within{
+  border-color: #0b674e;
+  box-shadow: 0 0 0 3px rgba(11, 103, 78, 0.1);
+}
+
+.recipe-search-box input{
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #173c32;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.recipe-search-box input::placeholder{
+  color: #8a9690;
+}
+
+.recipe-search-box input::-webkit-search-cancel-button{
+  display: none;
+}
+
+.recipe-search-clear{
+  flex: 0 0 auto;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  background: transparent;
+  color: #07533f;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
 .recipe-filters button{
   border: none;
   border-radius: 20px;
@@ -1260,6 +1316,15 @@ section{
   justify-content: flex-start;
 }
 
+.home-recipe-section .recipe-search-wrap{
+  width: min(520px, 100%);
+  margin: 0 0 1rem;
+}
+
+.home-recipe-section .recipe-search-box{
+  border-radius: 10px;
+}
+
 .home-recipe-section .recipe-filters button{
   padding: 0.55rem 1rem;
   border: 1px solid #dfe8df;
@@ -1279,6 +1344,10 @@ section{
   width: 100%;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 1.25rem;
+}
+
+.recipe-search-wrap{
+  width: 100%;
 }
 
 .home-recipe-section .card{
