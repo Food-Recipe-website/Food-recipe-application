@@ -35,9 +35,28 @@ const userLogin = async (req, res) => {
     }
 }
 
+
 const getUser = async (req, res) => {
-    const user = await User.findById(req.params.id)
-    res.json({email:user.email})
-}
+    try {
+        const user = await User.findById(req.params.id);
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        return res.status(200).json({
+            email: user.email
+        });
+
+    } catch (error) {
+        console.error("Get user error:", error);
+        return res.status(500).json({
+            message: "Internal server error"
+        });
+    }
+};
+
 
 module.exports = { userLogin, userSignUp, getUser }
