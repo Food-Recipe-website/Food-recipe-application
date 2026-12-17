@@ -1,6 +1,8 @@
 
 const express = require("express")
 const app = express()
+const fs = require("fs")
+const path = require("path")
 require("dotenv").config()
 
 const connectDb = require("./config/connectionDb")
@@ -8,16 +10,44 @@ const cors = require("cors")
 
 const PORT = process.env.PORT || 3000
 
+const getImageContentType = (filePath) => {
+    const file = fs.openSync(filePath, "r")
+    const header = Buffer.alloc(12)
+
+    try {
+        fs.readSync(file, header, 0, header.length, 0)
+    } finally {
+        fs.closeSync(file)
+    }
+
+    if (header.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff]))) return "image/jpeg"
+    if (header.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "image/png"
+    if (header.toString("ascii", 0, 4) === "RIFF" && header.toString("ascii", 8, 12) === "WEBP") return "image/webp"
+    if (header.toString("ascii", 0, 3) === "GIF") return "image/gif"
+
+    return null
+}
+
 
 app.use(cors({
     origin: [
+        "http://localhost:5173",
         "https://food-recipe-application-1.onrender.com",
-        "https://food-recipe-application-frontend-git-main-pallavennela88-9740.vercel.app"
-    ]
-}))
+        "https://food-recipe-application-j2zt.onrender.com"
+    ],
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true
+}));
 
 app.use(express.json())
-app.use(express.static("public"))
+app.use("/images", express.static(path.join(__dirname, "public", "images"), {
+    setHeaders: (res, filePath) => {
+        const contentType = getImageContentType(filePath)
+        if (contentType) res.setHeader("Content-Type", contentType)
+    }
+}))
+app.use(express.static(path.join(__dirname, "public")))
 
 
 app.get("/", (req, res) => {

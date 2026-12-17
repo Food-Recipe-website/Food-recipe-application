@@ -1,44 +1,62 @@
-import React, { useState } from 'react'
 import foodRecipe from '../assets/foodRecipe.png'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
 import RecipeItems from '../components/RecipeItems'
 import { useNavigate } from 'react-router-dom'
-import Modal from '../components/Modal'
-import InputForm from '../components/InputForm'
+import { FaArrowRight, FaLeaf } from 'react-icons/fa'
+import { getImageUrl } from '../api'
+
+const heroImage = getImageUrl('1721914556773-file.png')
 
 export default function Home() {
     const navigate = useNavigate()
-    const [isOpen, setIsOpen] = useState(false)
 
     const addRecipe = () => {
         let token = localStorage.getItem("token")
         if (token)
             navigate("/addRecipe")
         else {
-            setIsOpen(true)
+            navigate("/login")
         }
     }
 
     return (
-        <>
-            <section className='home'>
+        <div className="home-page">
+            <section className='home home-hero'>
                 <div className='left'>
-                    <h1>Food Recipe</h1>
-                    <h5>Find your next favorite meal, from fluffy idlis and crispy dosas to comforting curries and sweet treats. Browse recipes by meal, adjust ingredients for your table, and share a favorite from your own kitchen.</h5>
-                    <button onClick={addRecipe}>Share your recipe</button>
+                    <p className="home-eyebrow"><span className="home-sparkle">✧</span> THE GOOD FOOD CLUB</p>
+                    <h1>Discover<br />Delicious<br />Recipes</h1>
+                    <p className="home-description">Find your next favourite dish. Cook something good, then share it with the people you love.</p>
+                    <div className="home-actions">
+                        <a className="home-explore-link" href="#recipe-collection">
+                            Explore Recipes <FaArrowRight aria-hidden="true" />
+                        </a>
+                    </div>
                 </div>
                 <div className='right'>
-                    <img src={foodRecipe} width="320px" height="300px"></img>
+                    <img
+                        src={heroImage}
+                        alt="A bowl of freshly made idli sambar"
+                        onError={(event) => {
+                            event.currentTarget.onerror = null
+                            event.currentTarget.src = foodRecipe
+                        }}
+                    />
+                    <div className="home-image-badge">
+                        <span>ON THE MENU</span>
+                        <strong>Idli Sambar</strong>
+                    </div>
                 </div>
             </section>
-            <div className='bg'>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#d4f6e8" fillOpacity="1" d="M0,32L40,32C80,32,160,32,240,58.7C320,85,400,139,480,149.3C560,160,640,128,720,101.3C800,75,880,53,960,80C1040,107,1120,181,1200,213.3C1280,245,1360,235,1400,229.3L1440,224L1440,320L1400,320C1360,320,1280,320,1200,320C1120,320,1040,320,960,320C880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z"></path></svg>
-            </div>
-            {(isOpen) && <Modal onClose={() => setIsOpen(false)}><InputForm setIsOpen={() => setIsOpen(false)} /></Modal>}
-            <div className='recipe'>
+            <section className="recipe home-recipe-section" id="recipe-collection">
+                <div className="home-recipe-heading-top">
+                    <div className="home-recipe-heading">
+                        <p className="home-eyebrow"><FaLeaf aria-hidden="true" /> MADE FOR YOUR TABLE</p>
+                        <h2>Find your next favourite</h2>
+                        <p>Browse recipes by category and discover something delicious to make today.</p>
+                    </div>
+                    <button className="home-recipe-share" onClick={addRecipe}>Share a recipe</button>
+                </div>
                 <RecipeItems />
-            </div>
-        </>
+            </section>
+        </div>
     )
 }

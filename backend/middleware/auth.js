@@ -1,23 +1,22 @@
 const jwt=require("jsonwebtoken")
 
-const verifyToken=async(req,res,next)=>{
-    let token=req.headers["authorization"]
+const verifyToken=(req,res,next)=>{
+    const authorization = req.headers.authorization
+    const token = authorization?.match(/^Bearer\s+(.+)$/i)?.[1]
 
-    if(token){
-        token=token.split(" ")[1]
-        jwt.verify(token,process.env.SECRET_KEY,(err,decoded)=>{
-            if(err){
-                return res.status(400).json({message:"Invalid token"})
-            }
-            else{
-                console.log(decoded)
-                req.user=decoded
-            }
-        })
-        next()
+    if (!token) {
+        return res.status(401).json({ message: "Authentication required" })
     }
-    else{
-        return res.status(400).json({message:"Invalid token"})
+
+    try {
+        req.user = jwt.verify(token, process.env.SECRET_KEY)
+        if (!req.user.id) {
+            return res.status(401).json({ message: "Invalid token" })
+        }
+    } catch (error) {
+        return res.status(401).json({ message: "Invalid token" })
     }
+
+    return next()
 }
 module.exports=verifyToken

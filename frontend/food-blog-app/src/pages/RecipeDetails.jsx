@@ -1,6 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import axios from 'axios'
 import profileImg from '../assets/profile.png'
 import { useLoaderData } from 'react-router-dom'
+import { getImageUrl } from '../api'
+import { API_BASE_URL } from '../api'
+import { FaStar } from 'react-icons/fa6'
 
 const parseQuantity = (quantity) => {
     const [whole, denominator] = quantity.split('/')
@@ -45,40 +49,205 @@ export default function RecipeDetails() {
     const recipe=useLoaderData()
     const baseServings = Number(recipe.servings) || 2
     const [servings, setServings] = useState(baseServings)
+    const [comments, setComments] = useState(recipe.comments ?? [])
+    const [averageRating, setAverageRating] = useState(recipe.averageRating ?? 0)
+    const [ratingCount, setRatingCount] = useState(recipe.ratingCount ?? 0)
+    const [userRating, setUserRating] = useState(null)
+    const [hoverRating, setHoverRating] = useState(0)
+    const [commentText, setCommentText] = useState('')
+    const [commentSuccess, setCommentSuccess] = useState('')
+    const [postedCommentId, setPostedCommentId] = useState(null)
+    const [interactionError, setInteractionError] = useState('')
+    const [isSubmittingComment, setIsSubmittingComment] = useState(false)
+    const [isSavingRating, setIsSavingRating] = useState(false)
+    const postedCommentRef = useRef(null)
+    const token = localStorage.getItem('token')
     const instructions = recipe.instructions.replace(/\s+(?:Serves \d+\.|Makes .*)$/i, '')
 
     useEffect(() => {
         setServings(baseServings)
     }, [recipe._id, baseServings])
 
+    useEffect(() => {
+        setComments(recipe.comments ?? [])
+        setAverageRating(recipe.averageRating ?? 0)
+        setRatingCount(recipe.ratingCount ?? 0)
+        setUserRating(null)
+        setCommentSuccess('')
+        setPostedCommentId(null)
+        setInteractionError('')
+    }, [recipe])
+
+    useEffect(() => {
+        if (postedCommentId) {
+            postedCommentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        }
+    }, [comments, postedCommentId])
+
+    useEffect(() => {
+        if (!token) return undefined
+
+        let isCurrent = true
+        axios.get(`${API_BASE_URL}/recipe/${recipe._id}/my-rating`, {
+            headers: { Authorization: `Bearer ${token}` }
+        }).then(({ data }) => {
+            if (isCurrent) setUserRating(data.rating)
+        }).catch(error => {
+            if (isCurrent) {
+                setInteractionError(error.response?.data?.message || 'Unable to load your rating.')
+            }
+        })
+
+        return () => {
+            isCurrent = false
+        }
+    }, [recipe._id, token])
+
+    const submitComment = async (event) => {
+        event.preventDefault()
+        setInteractionError('')
+        setCommentSuccess('')
+        setIsSubmittingComment(true)
+
+        try {
+            const { data } = await axios.post(
+                `${API_BASE_URL}/recipe/${recipe._id}/comments`,
+                { text: commentText },
+                { headers: { Authorization: `Bearer ${token}` } }
+            )
+            setComments(current => [data, ...current])
+            setPostedCommentId(data._id)
+            setCommentSuccess('Your comment was posted and is shown below.')
+            setCommentText('')
+        } catch (error) {
+            setInteractionError(error.response?.data?.message || 'Unable to post comment.')
+        } finally {
+            setIsSubmittingComment(false)
+        }
+    }
+
+    const submitRating = async (value) => {
+        setInteractionError('')
+        setIsSavingRating(true)
+
+        try {
+            const { data } = await axios.post(
+                `${API_BASE_URL}/recipe/${recipe._id}/ratings`,
+                { value },
+                { headers: { Authorization: `Bearer ${token}` } }
+            )
+            setUserRating(data.rating)
+            setAverageRating(data.averageRating)
+            setRatingCount(data.ratingCount)
+        } catch (error) {
+            setInteractionError(error.response?.data?.message || 'Unable to save rating.')
+        } finally {
+            setIsSavingRating(false)
+        }
+    }
+
   return (
-   <>
-    <div className='outer-container'>
+    <main className='outer-container recipe-detail-page'>
         <div className='profile'>
-            <img src={profileImg} width="50px" height="50px"></img>
-            <h5>{recipe.email}</h5>
+            <img src={profileImg} width="50px" height="50px" alt="" />
+            <h5>{recipe.email || 'Recipe author unavailable'}</h5>
         </div>
-        <h3 className='title'>{recipe.title}</h3>
-        <img src={`https://food-recipe-application-j2zt.onrender.com/images/${recipe.coverImage}`} width="220px" height="200px"></img>
+        <h1 className='title'>{recipe.title}</h1>
+        <img className="recipe-cover-image" src={getImageUrl(recipe.coverImage)} alt={recipe.title} />
         <div className='recipe-details'>
-            <div className='ingredients'>
+            <section className='ingredients recipe-detail-panel'>
                 <div className="serving-control">
                     <h4>Ingredients</h4>
-                    <label htmlFor="servings">Servings</label>
-                    <select id="servings" value={servings} onChange={e => setServings(Number(e.target.value))}>
-                        {Array.from({ length: 12 }, (_, index) => index + 1).map(count => (
-                            <option key={count} value={count}>{count}</option>
-                        ))}
-                    </select>
+                    <div className="serving-picker">
+                        <label htmlFor="servings">Servings</label>
+                        <select id="servings" value={servings} onChange={e => setServings(Number(e.target.value))}>
+                            {Array.from({ length: 12 }, (_, index) => index + 1).map(count => (
+                                <option key={count} value={count}>{count}</option>
+                            ))}
+                        </select>
+                    </div>
                     <span className="serving-note">Scaled for {servings} serving{servings === 1 ? '' : 's'}</span>
                 </div>
                 <ul>{recipe.ingredients.map((item, index) => (
                     <li key={`${recipe._id}-${index}`}>{scaleIngredient(item, servings / baseServings)}</li>
                 ))}</ul>
-            </div>
-            <div className='instructions'><h4>Instructions</h4><span>{instructions}</span></div>
+            </section>
+            <section className='instructions recipe-detail-panel'>
+                <h4>Instructions</h4>
+                <p>{instructions}</p>
+            </section>
         </div>
-    </div>
-   </>
+        <section className="recipe-interactions" aria-label="Recipe feedback">
+            <div className="rating-section">
+                <h4>Rate this recipe</h4>
+                <div className="rating-summary">
+                    <span>{Number(averageRating).toFixed(1)} / 5 ({ratingCount} ratings)</span>
+                    <div className="rating-stars" role="group" aria-label="Rate recipe from 1 to 5 stars">
+                        {[1, 2, 3, 4, 5].map(value => (
+                            <button
+                                key={value}
+                                type="button"
+                                className={value <= (hoverRating || userRating || 0) ? 'rating-star selected' : 'rating-star'}
+                                aria-label={`Rate ${value} out of 5`}
+                                aria-pressed={userRating === value}
+                                disabled={!token || isSavingRating}
+                                onMouseEnter={() => setHoverRating(value)}
+                                onMouseLeave={() => setHoverRating(0)}
+                                onFocus={() => setHoverRating(value)}
+                                onBlur={() => setHoverRating(0)}
+                                onClick={() => submitRating(value)}
+                            >
+                                <FaStar aria-hidden="true" />
+                            </button>
+                        ))}
+                    </div>
+                </div>
+                {!token && <p className="interaction-hint">Log in to rate or comment.</p>}
+                {token && userRating && <p className="interaction-hint">Your rating: {userRating} out of 5</p>}
+            </div>
+
+            <div className="comments-section">
+                <h4>Comments ({comments.length})</h4>
+                {token && (
+                    <form className="comment-form" onSubmit={submitComment}>
+                        <label htmlFor="recipe-comment">Share your thoughts</label>
+                        <textarea
+                            id="recipe-comment"
+                            value={commentText}
+                            onChange={event => setCommentText(event.target.value)}
+                            maxLength={1000}
+                            rows={3}
+                            required
+                        />
+                        <div className="comment-form-footer">
+                            <span>{commentText.length}/1000</span>
+                            <button type="submit" disabled={isSubmittingComment || !commentText.trim()}>
+                                {isSubmittingComment ? 'Posting…' : 'Post comment'}
+                            </button>
+                        </div>
+                    </form>
+                )}
+                {interactionError && <p className="interaction-error" role="alert">{interactionError}</p>}
+                {commentSuccess && <p className="comment-success" role="status">{commentSuccess}</p>}
+                {comments.length ? (
+                    <ul className="comment-list" aria-live="polite">
+                        {comments.map(comment => (
+                            <li
+                                key={comment._id}
+                                ref={comment._id === postedCommentId ? postedCommentRef : null}
+                                className={comment._id === postedCommentId ? 'newly-posted-comment' : ''}
+                            >
+                                <div className="comment-header">
+                                    <strong>{comment.authorEmail}</strong>
+                                    <time dateTime={comment.createdAt}>{new Date(comment.createdAt).toLocaleString()}</time>
+                                </div>
+                                <p>{comment.text}</p>
+                            </li>
+                        ))}
+                    </ul>
+                ) : <p className="interaction-hint">No comments yet. Be the first to share your thoughts.</p>}
+            </div>
+        </section>
+    </main>
   )
 }

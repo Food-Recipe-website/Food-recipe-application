@@ -1,47 +1,41 @@
-import React, { useEffect, useState } from 'react'
-import Modal from './Modal'
-import InputForm from './InputForm'
-import { NavLink } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { FaLeaf, FaRegUser } from 'react-icons/fa'
 
 export default function Navbar() {
-  const [isOpen,setIsOpen]=useState(false)
-  let token=localStorage.getItem("token")
-  const [isLogin,setIsLogin]=useState(token ? false : true)
-  let user=JSON.parse(localStorage.getItem("user"))
-
-  useEffect(()=>{
-    setIsLogin(token ? false : true)
-  },[token])
-
-  const checkLogin=()=>{
-    if(token){
+  const navigate = useNavigate()
+  const [isLoggedIn, setIsLoggedIn] = useState(() => Boolean(localStorage.getItem("token")))
+  const handleAuthAction = () => {
+    if(isLoggedIn){
       localStorage.removeItem("token")
       localStorage.removeItem("user")
-      setIsLogin(true)
-
+      setIsLoggedIn(false)
+      navigate("/")
     }
     else{
-      setIsOpen(true)
+      navigate("/login")
     }
   }
 
   return (
     <>
-        <header>
-            <h2>Food Blog</h2>
-            <ul>
-                <li><NavLink to="/">Home</NavLink></li>
-                <li onClick={()=>isLogin && setIsOpen(true)}><NavLink to={ !isLogin ? "/myRecipe" : "/"}>My Recipe</NavLink></li>
-                <li onClick={()=>isLogin && setIsOpen(true)}><NavLink to={ !isLogin ? "/favRecipe" : "/"}>Favourites</NavLink></li>
-                <li>
-                    <button type="button" className='login' onClick={checkLogin}>
-                        {(isLogin) ? "Login" : "Logout"}
-                        {user?.email && <span className="login-email"> ({user.email})</span>}
-                    </button>
-                </li>
-            </ul>
+        <header className="site-header">
+            <Link to="/" className="site-brand" aria-label="Food Blog home">
+                <span className="site-brand-mark"><FaLeaf aria-hidden="true" /></span>
+                <span>Food Blog</span>
+            </Link>
+            <nav className="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><NavLink to="/">Home</NavLink></li>
+                    <li><NavLink to={isLoggedIn ? "/myRecipe" : "/login"}>My Recipes</NavLink></li>
+                    <li><NavLink to={isLoggedIn ? "/favRecipe" : "/login"}>Favourites</NavLink></li>
+                </ul>
+            </nav>
+            <button type="button" className='login' onClick={handleAuthAction}>
+                {!isLoggedIn && <FaRegUser aria-hidden="true" />}
+                {isLoggedIn ? "Log out" : "Log in"}
+            </button>
         </header>
-       { (isOpen) && <Modal onClose={()=>setIsOpen(false)}><InputForm setIsOpen={()=>setIsOpen(false)}/></Modal>}
     </>
   )
 }

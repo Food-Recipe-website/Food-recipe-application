@@ -1,6 +1,7 @@
 import axios from 'axios'
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { API_BASE_URL } from '../api'
 
 export default function AddFoodRecipe() {
     const [recipeData, setRecipeData] = useState({ servings: 2, category: "dinner" })
@@ -48,7 +49,7 @@ const onHandleSubmit = async (e) => {
         console.log("Selected image:", formData.get("file"));
 
         const response = await axios.post(
-            "https://food-recipe-application-j2zt.onrender.com/recipe",
+            `${API_BASE_URL}/recipe`,
             formData,
             {
                 headers: {

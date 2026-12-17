@@ -1,0 +1,156 @@
+import { useEffect, useState } from 'react'
+import axios from 'axios'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { FaArrowLeft, FaArrowRight, FaEye, FaEyeSlash, FaLeaf } from 'react-icons/fa'
+import { API_BASE_URL, getImageUrl } from '../api'
+import Footer from '../components/Footer'
+
+const heroImage = getImageUrl('1721914556773-file.png')
+
+export default function AuthPage() {
+  const location = useLocation()
+  const isSignup = location.pathname === '/signup'
+  const navigate = useNavigate()
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [error, setError] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  useEffect(() => {
+    setError('')
+    setName('')
+    setEmail('')
+    setPassword('')
+    setShowPassword(false)
+  }, [location.pathname])
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    setError('')
+
+    if (isSignup && password.length < 8) {
+      setError('Use a password with at least 8 characters.')
+      return
+    }
+
+    setIsSubmitting(true)
+    try {
+      const endpoint = isSignup ? 'signUp' : 'login'
+      const payload = isSignup ? { name: name.trim(), email: email.trim(), password } : { email: email.trim(), password }
+      const { data } = await axios.post(`${API_BASE_URL}/${endpoint}`, payload)
+      localStorage.setItem('token', data.token)
+      localStorage.setItem('user', JSON.stringify(data.user))
+      navigate('/', { replace: true })
+    } catch (requestError) {
+      setError(requestError.response?.data?.error || requestError.response?.data?.message || 'We could not complete your request. Please try again.')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return (
+    <main className="auth-page">
+      <div className="auth-header">
+        <Link className="auth-brand" to="/" aria-label="Food Blog home">
+          <span className="auth-brand-mark"><FaLeaf aria-hidden="true" /></span>
+          <span>Food Blog</span>
+        </Link>
+        <Link className="auth-home-link" to="/">
+          <FaArrowLeft aria-hidden="true" />
+          <span>Back to Home</span>
+        </Link>
+      </div>
+
+      <div className="auth-content">
+        <div className="auth-image-panel">
+          <img src={heroImage} alt="A freshly prepared recipe ready to share" />
+          <div className="auth-image-caption">
+            <span>THE GOOD FOOD CLUB</span>
+            <p>Good food is for sharing.</p>
+          </div>
+        </div>
+
+        <div className="auth-card">
+          <p className="auth-eyebrow">JOIN THE COMMUNITY</p>
+          <h1>{isSignup ? 'Create an account' : 'Welcome back'}</h1>
+          <p className="auth-description">
+            {isSignup ? 'Save favourites and share your own recipes.' : 'Log in to find and share your favourite recipes.'}
+          </p>
+
+          <form className="auth-form" onSubmit={handleSubmit}>
+            {isSignup && (
+              <label className="auth-field">
+                <span>Full name</span>
+                <input
+                  type="text"
+                  name="name"
+                  autoComplete="name"
+                  placeholder="e.g. Jamie Chen"
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  maxLength={100}
+                  required
+                />
+              </label>
+            )}
+
+            <label className="auth-field">
+              <span>Email address</span>
+              <input
+                type="email"
+                name="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                required
+              />
+            </label>
+
+            <label className="auth-field">
+              <span>Password</span>
+              <span className="auth-password-wrap">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  name="password"
+                  autoComplete={isSignup ? 'new-password' : 'current-password'}
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  minLength={isSignup ? 8 : undefined}
+                  required
+                />
+                <button
+                  className="auth-password-toggle"
+                  type="button"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-pressed={showPassword}
+                >
+                  {showPassword ? <FaEyeSlash aria-hidden="true" /> : <FaEye aria-hidden="true" />}
+                </button>
+              </span>
+            </label>
+            {isSignup && <p className="auth-password-hint">Use 8 or more characters.</p>}
+
+            {error && <p className="auth-error" role="alert">{error}</p>}
+
+            <button className="auth-submit" type="submit" disabled={isSubmitting}>
+              <span>{isSubmitting ? 'Please wait…' : isSignup ? 'Sign Up' : 'Log In'}</span>
+              {!isSubmitting && <FaArrowRight aria-hidden="true" />}
+            </button>
+          </form>
+
+          <p className="auth-switch">
+            {isSignup ? 'Already registered?' : "Don't have an account?"}{' '}
+            <Link to={isSignup ? '/login' : '/signup'}>{isSignup ? 'Log In' : 'Sign Up'}</Link>
+          </p>
+        </div>
+      </div>
+
+      <Footer />
+    </main>
+  )
+}

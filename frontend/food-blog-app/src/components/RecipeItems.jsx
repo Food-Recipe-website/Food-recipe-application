@@ -5,6 +5,8 @@ import { FaHeart } from "react-icons/fa6";
 import { FaEdit } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
 import axios from 'axios';
+import { API_BASE_URL, getImageUrl } from '../api'
+import foodRecipe from '../assets/foodRecipe.png'
 
 const categories = [
     { value: 'all', label: 'All' },
@@ -33,7 +35,7 @@ export default function RecipeItems() {
     )
 
     const onDelete = async (id) => {
-        await axios.delete(`https://food-recipe-application-j2zt.onrender.com/recipe/${id}`)
+        await axios.delete(`${API_BASE_URL}/recipe/${id}`)
             .then((res) => console.log(res))
         setAllRecipes(recipes => recipes.filter(recipe => recipe._id !== id))
         let filterItem = favItems.filter(recipe => recipe._id !== id)
@@ -67,15 +69,16 @@ export default function RecipeItems() {
                         return (
                             <div key={item._id ?? index} className='card'onDoubleClick={()=>navigate(`/recipe/${item._id}`)}>
 <img
-    src={
-        item.coverImage?.startsWith("http")
-            ? item.coverImage
-            : `https://food-recipe-application-j2zt.onrender.com/images/${item.coverImage}`
-    }
+    src={getImageUrl(item.coverImage)}
     width="120px"
     height="100px"
     alt={item.title}
-/>                                <div className='card-body'>
+    onError={(event) => {
+        event.currentTarget.onerror = null
+        event.currentTarget.src = foodRecipe
+    }}
+/>
+                                <div className='card-body'>
                                     <div className='title'>{item.title}</div>
                                     <div className="category-badge">{categories.find(category => category.value === (item.category ?? 'dinner'))?.label ?? 'Dinner'}</div>
                                     <div className='icons'>

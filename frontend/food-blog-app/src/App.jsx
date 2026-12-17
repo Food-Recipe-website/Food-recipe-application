@@ -1,4 +1,3 @@
-import React from 'react'
 import './App.css'
 import {createBrowserRouter,RouterProvider} from "react-router-dom"
 import Home from './pages/Home'
@@ -7,11 +6,13 @@ import axios from 'axios'
 import  AddFoodRecipe  from './pages/AddFoodRecipe'
 import EditRecipe from './pages/EditRecipe'
 import RecipeDetails from './pages/RecipeDetails'
+import AuthPage from './pages/AuthPage'
+import { API_BASE_URL } from './api'
 
 
 const getAllRecipes=async()=>{
   let allRecipes=[]
-  await axios.get('https://food-recipe-application-j2zt.onrender.com/recipe').then(res=>{
+  await axios.get(`${API_BASE_URL}/recipe`).then(res=>{
     allRecipes=res.data
   })
   return allRecipes
@@ -35,25 +36,14 @@ const getFavRecipes=async()=>{
 
 
 const getRecipe = async ({ params }) => {
-  let recipe;
-
-  await axios.get(
-    `https://food-recipe-application-j2zt.onrender.com/recipe/${params.id}`
-  ).then(res => {
-    recipe = res.data;
-  });
-
-  await axios.get(
-    `https://food-recipe-application-j2zt.onrender.com/user/${recipe.createdBy}`
-  ).then(res => {
-    recipe = { ...recipe, email: res.data.email };
-  });
-
-  return recipe;
+  const { data } = await axios.get(`${API_BASE_URL}/recipe/${params.id}`)
+  return data
 };
 
 
 const router=createBrowserRouter([
+  {path:"/login",element:<AuthPage/>},
+  {path:"/signup",element:<AuthPage/>},
   {path:"/",element:<MainNavigation/>,children:[
     {path:"/",element:<Home/>,loader:getAllRecipes},
     {path:"/myRecipe",element:<Home/>,loader:getMyRecipes},

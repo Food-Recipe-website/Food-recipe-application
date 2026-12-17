@@ -16,6 +16,14 @@ const recipeSchema=mongoose.Schema({
     time:{
         type:String,
     },
+    servings:{
+        type:Number,
+    },
+    category:{
+        type:String,
+        enum:["breakfast","lunch","snacks","dinner"],
+        default:"dinner"
+    },
     coverImage:{
         type:String,
     },

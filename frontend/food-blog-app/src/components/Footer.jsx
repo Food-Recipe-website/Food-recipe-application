@@ -1,9 +1,24 @@
-import React from 'react'
+import { Link } from 'react-router-dom'
+import { FaLeaf } from 'react-icons/fa'
 
 export default function Footer() {
   return (
-    <div className='footer'>
-        
-    </div>
+    <footer className="auth-footer site-footer">
+      <div className="auth-footer-main">
+        <Link className="auth-footer-brand" to="/">
+          <span className="auth-footer-mark"><FaLeaf aria-hidden="true" /></span>
+          <span>Food Blog</span>
+        </Link>
+        <nav aria-label="Footer navigation">
+          <Link to="/">Explore</Link>
+          <Link to={localStorage.getItem('token') ? '/myRecipe' : '/login'}>My Recipes</Link>
+          <Link to={localStorage.getItem('token') ? '/favRecipe' : '/login'}>Favourites</Link>
+        </nav>
+      </div>
+      <div className="auth-footer-bottom">
+        <span>© 2026 Food Blog</span>
+        <span>Good food is meant to be shared.</span>
+      </div>
+    </footer>
   )
 }
