@@ -10,7 +10,8 @@ import AuthPage from './pages/AuthPage'
 import PasswordReset from './pages/PasswordReset'
 import { API_BASE_URL } from './api'
 
-
+// Fetches all recipes from the backend API.
+// Returns the complete list of available recipes.
 const getAllRecipes=async()=>{
   let allRecipes=[]
   await axios.get(`${API_BASE_URL}/recipe`).then(res=>{
@@ -18,13 +19,15 @@ const getAllRecipes=async()=>{
   })
   return allRecipes
 }
-
+// Fetches all recipes and filters them based on the logged-in user's ID.
+// Returns only the recipes created by the current user.
 const getMyRecipes=async()=>{
   let user=JSON.parse(localStorage.getItem("user"))
   let allRecipes=await getAllRecipes()
   return allRecipes.filter(item=>item.createdBy===user._id)
 }
-
+// Retrieves the user's favourite recipes from localStorage.
+// Matches the saved favourites with the latest recipe data from the backend.
 const getFavRecipes=async()=>{
   const favorites=JSON.parse(localStorage.getItem("fav")) ?? []
   if(!favorites.length) return []
@@ -35,13 +38,15 @@ const getFavRecipes=async()=>{
     .filter(Boolean)
 }
 
-
+// Fetches the details of a specific recipe using its ID.
+// Returns the selected recipe data for the Recipe Details page.
 const getRecipe = async ({ params }) => {
   const { data } = await axios.get(`${API_BASE_URL}/recipe/${params.id}`)
   return data
 };
 
-
+// Defines the application routes using React Router.
+// Configures pages, nested navigation, and data loaders for recipes.
 const router=createBrowserRouter([
   {path:"/login",element:<AuthPage/>},
   {path:"/signup",element:<AuthPage/>},
