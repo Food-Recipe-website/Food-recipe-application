@@ -1,5 +1,6 @@
 const mongoose=require("mongoose")
 
+// Define the schema for individual cooking steps, including instructions, cooking time, and heat settings.
 const recipeStepSchema = mongoose.Schema({
     instruction: {
         type: String,
@@ -23,6 +24,7 @@ const recipeStepSchema = mongoose.Schema({
     }
 }, { _id: false })
 
+// Define the main recipe schema to store recipe details and link each recipe to its creator.
 const recipeSchema=mongoose.Schema({
     title:{
         type:String,
@@ -61,4 +63,5 @@ const recipeSchema=mongoose.Schema({
 
 },{timestamps:true})
 
+// Export the Recipes model for creating, retrieving, updating, and deleting recipes.
 module.exports=mongoose.model("Recipes",recipeSchema)
