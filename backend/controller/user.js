@@ -1,4 +1,3 @@
-
 const User = require("../models/user");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
@@ -13,7 +12,7 @@ const passwordResetMessage =
     "If an account exists for that email, a password reset link has been sent.";
 
 
-// Generate application JWT
+// Generate a JWT token for the authenticated user.
 const generateToken = (user) => {
     if (!process.env.SECRET_KEY) {
         throw new Error("SECRET_KEY is missing");
@@ -26,7 +25,7 @@ const generateToken = (user) => {
 };
 
 
-// Format user response
+// Format user details before sending them to the frontend.
 const formatUser = (user) => ({
     _id: user._id,
     name: user.name,
@@ -34,7 +33,7 @@ const formatUser = (user) => ({
 });
 
 
-// SIGNUP
+// Handle user registration by validating details, creating accounts in Firebase and MongoDB, and generating a JWT.
 const userSignUp = async (req, res) => {
     let firebaseUser;
     let newUser;
@@ -123,7 +122,7 @@ const userSignUp = async (req, res) => {
 };
 
 
-// LOGIN
+// Authenticate users using their email and password.
 const userLogin = async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -167,7 +166,7 @@ const userLogin = async (req, res) => {
 };
 
 
-// FIREBASE EMAIL/PASSWORD + GOOGLE LOGIN
+// Authenticate users through Firebase email/password or Google login and synchronize their account with MongoDB.
 const firebaseLogin = async (req, res) => {
     try {
         const { idToken, name } = req.body;
@@ -234,11 +233,11 @@ const firebaseLogin = async (req, res) => {
 };
 
 
-// GOOGLE LOGIN
+// Use the Firebase login function for Google authentication.
 const googleLogin = firebaseLogin;
 
 
-// FORGOT PASSWORD - NODEMAILER + GMAIL SMTP
+// Handle forgot-password requests by generating a secure reset token and sending a password-reset email.
 const requestPasswordReset = async (req, res) => {
     const email = typeof req.body?.email === "string"
         ? req.body.email.trim().toLowerCase()
@@ -303,12 +302,12 @@ const requestPasswordReset = async (req, res) => {
 
                         <a href="${resetUrl.toString()}"
                            style="
-                               background-color:#198754;
-                               color:white;
-                               padding:12px 20px;
-                               text-decoration:none;
-                               border-radius:5px;
-                               display:inline-block;
+                                background-color:#198754;
+                                color:white;
+                                padding:12px 20px;
+                                text-decoration:none;
+                                border-radius:5px;
+                                display:inline-block;
                            ">
                             Reset Password
                         </a>
@@ -346,7 +345,7 @@ const requestPasswordReset = async (req, res) => {
 };
 
 
-// RESET PASSWORD
+// Reset the user's password in MongoDB and Firebase after verifying the secure reset token.
 const resetPassword = async (req, res) => {
     const { token, password } = req.body ?? {};
 
@@ -449,7 +448,7 @@ const resetPassword = async (req, res) => {
 };
 
 
-// GET USER
+// Retrieve a user's email address using their user ID.
 const getUser = async (req, res) => {
     try {
         const user = await User.findById(req.params.id);
@@ -474,6 +473,7 @@ const getUser = async (req, res) => {
 };
 
 
+// Export all authentication controller functions for use in backend routes.
 module.exports = {
     userLogin,
     userSignUp,
