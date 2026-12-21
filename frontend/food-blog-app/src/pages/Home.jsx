@@ -5,10 +5,14 @@ import { FaArrowRight, FaLeaf } from 'react-icons/fa'
 import { getImageUrl } from '../api'
 
 const heroImage = getImageUrl('1721914556773-file.png')
-
+// Main component for displaying the Food Blog homepage.
+// Displays the hero section, featured image, and recipe collection.
 export default function Home() {
     const navigate = useNavigate()
-
+// Handles the Share a Recipe button click.
+// Checks whether the user is logged in using the authentication token.
+// Redirects logged-in users to the Add Recipe page
+// and redirects users who are not logged in to the Login page.
     const addRecipe = () => {
         let token = localStorage.getItem("token")
         if (token)
