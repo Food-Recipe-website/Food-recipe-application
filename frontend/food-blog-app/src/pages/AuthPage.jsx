@@ -17,7 +17,8 @@ import { signInWithPopup } from 'firebase/auth'
 import { auth, googleProvider } from '../firebase'
 
 const heroImage = getImageUrl('1721914556773-file.png')
-
+// Main authentication component for Login and Signup pages.
+// Manages user input, authentication states, and page navigation.
 export default function AuthPage() {
   const location = useLocation()
   const isSignup = location.pathname === '/signup'
@@ -39,7 +40,10 @@ export default function AuthPage() {
     setShowPassword(false)
   }, [location.pathname])
 
-  // Normal Email/Password Login and Signup
+  // Handles normal Email and Password login or signup.
+// Validates the password, sends user details to the backend,
+// stores the authentication token and user information,
+// and redirects the user to the Home page after success.
   const handleSubmit = async (event) => {
     event.preventDefault()
     setError('')
@@ -86,7 +90,12 @@ export default function AuthPage() {
     }
   }
 
-  // Google Sign-In
+  // Handles Google Sign-In using Firebase Authentication.
+// Opens the Google account popup, retrieves the Firebase ID token,
+// sends the token to the backend for verification,
+// stores the JWT token and user details,
+// and redirects the user to the Home page after success.
+const handleGoogleLogin = async () => {
   const handleGoogleLogin = async () => {
     setError('')
     setIsGoogleLoading(true)
