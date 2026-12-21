@@ -3,7 +3,8 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { API_BASE_URL } from '../api'
 import { createEmptyRecipeStep, formatRecipeInstructions, heatLevels } from '../utils/recipeSteps'
-
+// Main Component for displaying the Add Food Recipe page.
+// It manages recipe from data and handles recipe submission.
 export default function AddFoodRecipe() {
     const [recipeData, setRecipeData] = useState({
         servings: 2,
@@ -11,7 +12,8 @@ export default function AddFoodRecipe() {
         steps: [createEmptyRecipeStep()]
     })
     const navigate = useNavigate()
-
+// Handle changes in the recipe form fields.
+// Updates the recipe data based on the input field name and value.
     const onHandleChange = (e) => {
         const { name, value, files } = e.target
         const val = name === "file"
@@ -24,7 +26,8 @@ export default function AddFoodRecipe() {
 
         setRecipeData(previous => ({ ...previous, [name]: val }))
     }
-
+// Update a specificc cooking step.
+// Takes the step index, field name, and new value as parameters.
     const updateStep = (index, field, value) => {
         setRecipeData(previous => ({
             ...previous,
@@ -33,21 +36,25 @@ export default function AddFoodRecipe() {
             )
         }))
     }
-
+// Adds a new empty cooking step to the recipe.
     const addStep = () => {
         setRecipeData(previous => ({
             ...previous,
             steps: [...previous.steps, createEmptyRecipeStep()]
         }))
     }
-
+// Removes a cooking step based on its index.
+// Keeps the remaining cooking steps unchanged.
     const removeStep = (index) => {
         setRecipeData(previous => ({
             ...previous,
             steps: previous.steps.filter((_, stepIndex) => stepIndex !== index)
         }))
     }
-
+// Handles the recipe form submission.
+// Validates the recipe image, prepares the form data,
+// sends the recipe details to the backend API,
+// and navigates to the home page after successful submission.
     const onHandleSubmit = async (e) => {
         e.preventDefault()
 
