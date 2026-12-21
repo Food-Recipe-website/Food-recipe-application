@@ -1,7 +1,8 @@
 
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
-
+// Stores the Firebase project configuration details.
+// These credentials connect the application to the Firebase project.
 const firebaseConfig = {
   apiKey: "AIzaSyAa24VeyQdm-48Sv5TQtsDUbSlCCvRIE1k",
   authDomain: "food-recipe-application-8376a.firebaseapp.com",
@@ -11,11 +12,12 @@ const firebaseConfig = {
   appId: "1:26112218427:web:ecf0feb4dca357a7ff531e"
 };
 
-// Initialize Firebase
+// Initializes the Firebase application using the project configuration.
 const app = initializeApp(firebaseConfig);
 
-// Initialize Authentication
+// Initializes Firebase Authentication for managing user authentication.
 export const auth = getAuth(app);
 
-// Google Authentication Provider
+// Creates the Google Authentication Provider.
+// Allows users to sign in using their Google accounts.
 export const googleProvider = new GoogleAuthProvider();
