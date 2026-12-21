@@ -15,7 +15,9 @@ const categories = [
     { value: 'snacks', label: 'Snacks' },
     { value: 'dinner', label: 'Dinner' }
 ]
-
+// Main component for displaying the recipe collection.
+// Displays recipe cards, search functionality, category filters,
+// favourites, and edit/delete options.
 export default function RecipeItems() {
     const recipes = useLoaderData()
     const [allRecipes, setAllRecipes] = useState([])
@@ -25,6 +27,7 @@ export default function RecipeItems() {
     let favItems = JSON.parse(localStorage.getItem("fav")) ?? []
     const [, setFavoriteRevision] = useState(0)
     const navigate=useNavigate()
+// Updates the recipe list whenever the recipe data from the loader changes.
     useEffect(() => {
         setAllRecipes(Array.isArray(recipes) ? recipes : [])
     }, [recipes])
@@ -36,7 +39,8 @@ export default function RecipeItems() {
         const searchableText = `${item.title ?? ''} ${ingredients}`.toLowerCase()
         return matchesCategory && searchableText.includes(normalizedSearch)
     })
-
+// Deletes a selected recipe from the backend.
+// Updates the displayed recipe list and removes the deleted recipe from favourites.
     const onDelete = async (id) => {
         await axios.delete(`${API_BASE_URL}/recipe/${id}`)
             .then((res) => console.log(res))
@@ -44,7 +48,8 @@ export default function RecipeItems() {
         let filterItem = favItems.filter(recipe => recipe._id !== id)
         localStorage.setItem("fav", JSON.stringify(filterItem))
     }
-
+// Adds or removes a recipe from the user's favourites.
+// Updates the favourites list stored in localStorage.
     const favRecipe = (item) => {
         let filterItem = favItems.filter(recipe => recipe._id !== item._id)
         favItems = favItems.filter(recipe => recipe._id === item._id).length === 0 ? [...favItems, item] : filterItem
