@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { API_BASE_URL } from '../api'
 import { createEmptyRecipeStep, formatRecipeInstructions, getEditableRecipeSteps, heatLevels } from '../utils/recipeSteps'
-
+// Main component for editing an existing recipe.
+// Manages recipe details, cooking steps, and form submission.
 export default function EditRecipe() {
     const [recipeData, setRecipeData] = useState({
         title: "",
@@ -15,7 +16,8 @@ export default function EditRecipe() {
     })
     const navigate = useNavigate()
     const{id}=useParams()
-
+// Fetches the existing recipe details from the backend using its ID.
+// Updates the form with the recipe data when the component loads.
     useEffect(()=>{
         const getData=async()=>{
             await axios.get(`${API_BASE_URL}/recipe/${id}`)
@@ -33,12 +35,14 @@ export default function EditRecipe() {
         }
         getData()
     },[id])
-
+// Handles changes in the recipe form fields.
+// Updates the recipe data whenever the user modifies an input.
     const onHandleChange = (e) => {
         let val = (e.target.name === "file") ? e.target.files[0] : (e.target.name === "servings") ? Number(e.target.value) : e.target.value
         setRecipeData(pre => ({ ...pre, [e.target.name]: val }))
     }
-
+// Updates a specific cooking step.
+// Changes the selected field of the step at the given index.
     const updateStep = (index, field, value) => {
         setRecipeData(previous => ({
             ...previous,
@@ -47,21 +51,25 @@ export default function EditRecipe() {
             )
         }))
     }
-
+// Adds a new empty cooking step to the existing recipe.
     const addStep = () => {
         setRecipeData(previous => ({
             ...previous,
             steps: [...previous.steps, createEmptyRecipeStep()]
         }))
     }
-
+// Removes a cooking step based on its index.
+// Ensures the remaining steps are preserved.
     const removeStep = (index) => {
         setRecipeData(previous => ({
             ...previous,
             steps: previous.steps.filter((_, stepIndex) => stepIndex !== index)
         }))
     }
-
+// Handles the updated recipe form submission.
+// Prepares the recipe details and cooking steps,
+// sends the updated data to the backend using a PUT request,
+// and navigates to My Recipes after successful updating.
     const onHandleSubmit = async (e) => {
         e.preventDefault()
 
