@@ -1,10 +1,16 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { FaLeaf, FaRegUser } from 'react-icons/fa'
-
+// Main navigation component for the Food Blog website.
+// Displays the website logo, navigation links, and login/logout button.
+// Tracks the user's authentication status.
 export default function Navbar() {
   const navigate = useNavigate()
   const [isLoggedIn, setIsLoggedIn] = useState(() => Boolean(localStorage.getItem("token")))
+// Handles the Login and Logout button action.
+// If the user is logged in, removes the authentication token and user details,
+// updates the login state, and redirects to the Home page.
+// Otherwise, redirects the user to the Login page.
   const handleAuthAction = () => {
     if(isLoggedIn){
       localStorage.removeItem("token")
