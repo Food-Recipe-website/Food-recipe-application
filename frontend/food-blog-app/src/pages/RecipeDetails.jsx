@@ -6,12 +6,12 @@ import { getImageUrl } from '../api'
 import { API_BASE_URL } from '../api'
 import { FaStar } from 'react-icons/fa6'
 import { getEditableRecipeSteps, heatLevels } from '../utils/recipeSteps'
-
+// Converts a fraction or whole-number quantity into a numeric value.
 const parseQuantity = (quantity) => {
     const [whole, denominator] = quantity.split('/')
     return denominator ? Number(whole) / Number(denominator) : Number(whole)
 }
-
+// Formats numeric ingredient quantities into readable whole numbers or fractions.
 const formatQuantity = (quantity) => {
     const rounded = Math.round(quantity * 100) / 100
     const fractions = [[0.25, '1/4'], [0.33, '1/3'], [0.5, '1/2'], [0.67, '2/3'], [0.75, '3/4']]
@@ -19,7 +19,8 @@ const formatQuantity = (quantity) => {
     if (fraction) return fraction[1]
     return Number.isInteger(rounded) ? String(rounded) : String(rounded)
 }
-
+// Adjusts ingredient quantities based on the selected number of servings.
+// Also handles unit conversion formatting and singular/plural ingredient units.
 const scaleIngredient = (ingredient, factor) => {
     const match = ingredient.match(/^(.*?)(\d+(?:\/\d+|\.\d+)?)\s+(.*)$/)
     if (!match) return ingredient
@@ -45,7 +46,8 @@ const scaleIngredient = (ingredient, factor) => {
 
     return `${name}${formatQuantity(scaledQuantity)} ${pluralizedUnit}`
 }
-
+// Main component for displaying complete recipe information.
+// Manages ingredients, serving size, cooking instructions, ratings, and comments.
 export default function RecipeDetails() {
     const recipe=useLoaderData()
     const baseServings = Number(recipe.servings) || 2
@@ -66,11 +68,11 @@ export default function RecipeDetails() {
     const instructions = String(recipe.instructions ?? '').replace(/\s+(?:Serves \d+\.|Makes .*)$/i, '')
     const hasDetailedSteps = Array.isArray(recipe.steps) && recipe.steps.length > 0
     const recipeSteps = hasDetailedSteps ? recipe.steps : getEditableRecipeSteps([], instructions)
-
+// Updates the serving quantity whenever the displayed recipe changes.
     useEffect(() => {
         setServings(baseServings)
     }, [recipe._id, baseServings])
-
+// Refreshes comments, ratings, and interaction states when recipe data changes.
     useEffect(() => {
         setComments(recipe.comments ?? [])
         setAverageRating(recipe.averageRating ?? 0)
@@ -80,13 +82,14 @@ export default function RecipeDetails() {
         setPostedCommentId(null)
         setInteractionError('')
     }, [recipe])
-
+// Automatically scrolls to the newly posted comment.
     useEffect(() => {
         if (postedCommentId) {
             postedCommentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
         }
     }, [comments, postedCommentId])
-
+// Fetches the logged-in user's existing rating for the current recipe.
+// Displays an error if the rating cannot be loaded.
     useEffect(() => {
         if (!token) return undefined
 
@@ -105,7 +108,9 @@ export default function RecipeDetails() {
             isCurrent = false
         }
     }, [recipe._id, token])
-
+// Handles submitting a new comment for the recipe.
+// Sends the comment to the backend and updates the comment list.
+// Displays success or error messages based on the result.
     const submitComment = async (event) => {
         event.preventDefault()
         setInteractionError('')
@@ -128,7 +133,8 @@ export default function RecipeDetails() {
             setIsSubmittingComment(false)
         }
     }
-
+// Handles submitting a star rating for the recipe.
+// Updates the user's rating, average rating, and total rating count.
     const submitRating = async (value) => {
         setInteractionError('')
         setIsSavingRating(true)
