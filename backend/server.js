@@ -1,4 +1,3 @@
-
 const express = require("express");
 const app = express();
 const fs = require("fs");
@@ -17,7 +16,7 @@ const cors = require("cors");
 
 const PORT = process.env.PORT || 3000;
 
-// Detect image content type
+// Detect the image file format by checking its file signature.
 const getImageContentType = (filePath) => {
     const file = fs.openSync(filePath, "r");
     const header = Buffer.alloc(12);
@@ -52,7 +51,7 @@ const getImageContentType = (filePath) => {
     return null;
 };
 
-// CORS Configuration
+// Configure CORS to allow requests from the frontend application and specified origins.
 app.use(cors({
     origin: [
         "http://localhost:5173",
@@ -64,10 +63,10 @@ app.use(cors({
     credentials: true
 }));
 
-// Middleware
+// Enable middleware to parse incoming JSON request data.
 app.use(express.json());
 
-// Serve uploaded images
+// Serve uploaded recipe images from the public/images directory with the correct content type.
 app.use(
     "/images",
     express.static(
@@ -86,12 +85,12 @@ app.use(
 
 app.use(express.static(path.join(__dirname, "public")));
 
-// Home route
+// Display a welcome message when the backend home route is accessed.
 app.get("/", (req, res) => {
     res.send("Food Recipe Backend is Running Successfully!");
 });
 
-// Health check
+// Check the backend status and verify whether the JWT secret is loaded.
 app.get("/health", (req, res) => {
     res.status(200).json({
         message: "Backend is running",
@@ -99,14 +98,14 @@ app.get("/health", (req, res) => {
     });
 });
 
-// Routes
+// Register user authentication and recipe API routes.
 app.use("/", require("./routes/user"));
 app.use("/recipe", require("./routes/recipe"));
 
-// Database connection
+// Establish a connection with the MongoDB database.
 connectDb();
 
-// Start server
+// Start the Express server and listen for incoming requests.
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`App is listening on port ${PORT}`);
 });
