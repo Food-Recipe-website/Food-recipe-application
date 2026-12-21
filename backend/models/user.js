@@ -1,5 +1,6 @@
 const mongoose=require("mongoose")
 
+// Define the user schema to store account details, authentication information, and password reset data.
 const userSchema=mongoose.Schema({
     name:{
         type:String,
@@ -28,4 +29,5 @@ const userSchema=mongoose.Schema({
     }
 },{timestamps:true})
 
+// Export the User model for managing user accounts in MongoDB.
 module.exports=mongoose.model("User",userSchema)
