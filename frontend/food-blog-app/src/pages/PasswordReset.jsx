@@ -11,7 +11,8 @@ import { auth } from '../firebase'
 import { FaArrowLeft, FaLeaf } from 'react-icons/fa'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Footer from '../components/Footer'
-
+// Main component for handling Forgot Password and Reset Password pages.
+// Manages email input, password updates, validation, and status messages.
 export default function PasswordReset() {
   const location = useLocation()
   const navigate = useNavigate()
@@ -29,7 +30,8 @@ export default function PasswordReset() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isValidating, setIsValidating] = useState(isResetting)
 
-  // Verify Firebase password reset link
+// Verifies the password reset link received from Firebase.
+// Checks whether the reset code is valid or expired.
   useEffect(() => {
     if (!isResetting) return
 
@@ -53,7 +55,10 @@ export default function PasswordReset() {
     verifyLink()
   }, [isResetting, actionCode])
 
-  // Send Firebase password reset email
+  // Handles the password reset form submission.
+// Sends a password reset email when the user forgets their password.
+// Updates the password when the user opens a valid reset link.
+// Displays success or error messages based on the operation.
   const handleSubmit = async (event) => {
     event.preventDefault()
 
@@ -117,7 +122,7 @@ export default function PasswordReset() {
       setIsSubmitting(false)
     }
   }
-
+// Checks whether the password reset process is completed successfully.
   const resetComplete = isResetting && Boolean(message)
 
   return (
