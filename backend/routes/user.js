@@ -1,9 +1,26 @@
-const express=require("express")
-const router=express.Router()
-const {userLogin,userSignUp,getUser}=require("../controller/user")
+const express = require("express");
+const router = express.Router();
 
-router.post("/signUp",userSignUp)
-router.post("/login",userLogin)
-router.get("/user/:id",getUser)
+const {
+    userLogin,
+    userSignUp,
+    getUser,
+    firebaseLogin,
+    googleLogin,
+    requestPasswordReset,
+    resetPassword
+} = require("../controller/user");
 
-module.exports=router
+// Specific routes first
+router.post("/signUp", userSignUp);
+router.post("/login", userLogin);
+router.post("/firebase-login", firebaseLogin);
+router.post("/google-login", googleLogin);
+
+router.post("/forgot-password", requestPasswordReset);
+router.post("/reset-password", resetPassword);
+
+// Dynamic route last
+router.get("/user/:id", getUser);
+
+module.exports = router;

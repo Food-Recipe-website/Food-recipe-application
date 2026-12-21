@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
+import PropTypes from 'prop-types'
 import axios from 'axios'
 import { API_BASE_URL } from '../api'
 
@@ -37,4 +38,8 @@ export default function InputForm({setIsOpen}) {
         </form>
     </>
   )
+}
+
+InputForm.propTypes = {
+  setIsOpen: PropTypes.func.isRequired
 }

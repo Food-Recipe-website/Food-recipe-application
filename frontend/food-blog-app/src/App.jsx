@@ -7,6 +7,7 @@ import  AddFoodRecipe  from './pages/AddFoodRecipe'
 import EditRecipe from './pages/EditRecipe'
 import RecipeDetails from './pages/RecipeDetails'
 import AuthPage from './pages/AuthPage'
+import PasswordReset from './pages/PasswordReset'
 import { API_BASE_URL } from './api'
 
 
@@ -44,6 +45,8 @@ const getRecipe = async ({ params }) => {
 const router=createBrowserRouter([
   {path:"/login",element:<AuthPage/>},
   {path:"/signup",element:<AuthPage/>},
+  {path:"/forgot-password",element:<PasswordReset/>},
+  {path:"/reset-password",element:<PasswordReset/>},
   {path:"/",element:<MainNavigation/>,children:[
     {path:"/",element:<Home/>,loader:getAllRecipes},
     {path:"/myRecipe",element:<Home/>,loader:getMyRecipes},

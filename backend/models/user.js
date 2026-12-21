@@ -11,9 +11,20 @@ const userSchema=mongoose.Schema({
         required:true,
         unique:true
     },
+    firebaseUid:{
+        type:String
+    },
     password:{
         type:String,
-        required:true,
+        required:false,
+    },
+    resetPasswordToken:{
+        type:String,
+        select:false
+    },
+    resetPasswordExpires:{
+        type:Date,
+        select:false
     }
 },{timestamps:true})
 

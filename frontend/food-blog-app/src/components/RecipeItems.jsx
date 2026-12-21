@@ -23,7 +23,7 @@ export default function RecipeItems() {
     const [searchQuery, setSearchQuery] = useState('')
     let path = window.location.pathname === "/myRecipe" ? true : false
     let favItems = JSON.parse(localStorage.getItem("fav")) ?? []
-    const [isFavRecipe, setIsFavRecipe] = useState(false)
+    const [, setFavoriteRevision] = useState(0)
     const navigate=useNavigate()
     useEffect(() => {
         setAllRecipes(Array.isArray(recipes) ? recipes : [])
@@ -49,7 +49,7 @@ export default function RecipeItems() {
         let filterItem = favItems.filter(recipe => recipe._id !== item._id)
         favItems = favItems.filter(recipe => recipe._id === item._id).length === 0 ? [...favItems, item] : filterItem
         localStorage.setItem("fav", JSON.stringify(favItems))
-        setIsFavRecipe(pre => !pre)
+        setFavoriteRevision(revision => revision + 1)
     }
 
     return (
