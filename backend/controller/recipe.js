@@ -6,6 +6,7 @@ const mongoose = require("mongoose");
 const multer = require("multer");
 const path = require("path");
 
+// Configure Multer to store uploaded recipe images in the public/images folder.
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
         cb(null, "public/images");
@@ -17,6 +18,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage: storage });
 
+// Validate and normalize cooking steps before saving them to the database.
 const normalizeRecipeSteps = (value) => {
     let steps = value
     if (typeof value === "string") {
@@ -65,11 +67,13 @@ const normalizeRecipeSteps = (value) => {
 }
 
 
+// Fetch and return all recipes stored in the database.
 const getRecipes=async(req,res)=>{
     const recipes=await Recipes.find()
     return res.json(recipes)
 }
 
+// Fetch a single recipe along with its comments and rating summary.
 const getRecipe=async(req,res)=>{
     if (!mongoose.isValidObjectId(req.params.id)) {
         return res.status(400).json({ message: "Invalid recipe id" })
@@ -107,6 +111,7 @@ const getRecipe=async(req,res)=>{
     }
 }
 
+// Add a comment to a recipe after validating the input and user account.
 const addComment = async (req, res) => {
     const text = typeof req.body.text === "string" ? req.body.text.trim() : ""
 
@@ -150,6 +155,7 @@ const addComment = async (req, res) => {
     }
 }
 
+// Retrieve the current user's rating for a particular recipe.
 const getMyRating = async (req, res) => {
     if (!mongoose.isValidObjectId(req.params.id)) {
         return res.status(400).json({ message: "Invalid recipe id" })
@@ -169,6 +175,7 @@ const getMyRating = async (req, res) => {
     }
 }
 
+// Save or update a user's recipe rating and calculate the overall rating summary.
 const rateRecipe = async (req, res) => {
     const value = Number(req.body.value)
 
@@ -214,6 +221,7 @@ const rateRecipe = async (req, res) => {
 }
 
 
+// Add a new recipe after validating its details, ingredients, cooking steps, and image.
 const addRecipe = async (req, res) => {
     try {
         console.log("User:", req.user);
@@ -277,6 +285,7 @@ const addRecipe = async (req, res) => {
 };
 
 
+// Update an existing recipe with the fields and image provided by the user.
 const editRecipe=async(req,res)=>{
     try {
         const recipe = await Recipes.findById(req.params.id)
@@ -326,6 +335,8 @@ const editRecipe=async(req,res)=>{
         return res.status(500).json({ message: "Unable to update recipe" })
     }
 }
+
+// Delete a recipe from the database.
 const deleteRecipe=async(req,res)=>{
     try{
         await Recipes.deleteOne({_id:req.params.id})
@@ -336,4 +347,5 @@ const deleteRecipe=async(req,res)=>{
     }
 }
 
+// Export all recipe controller functions and the image upload middleware.
 module.exports={getRecipes,getRecipe,addComment,getMyRating,rateRecipe,addRecipe,editRecipe,deleteRecipe,upload}
