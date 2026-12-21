@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { FaLeaf } from 'react-icons/fa'
-
+// Reusable footer component for the Food Blog website.
+// Displays the website logo, navigation links, copyright information,
+// and a short message about sharing food.
 export default function Footer() {
   return (
     <footer className="auth-footer site-footer">
