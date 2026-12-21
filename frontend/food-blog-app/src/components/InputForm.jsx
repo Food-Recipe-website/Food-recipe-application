@@ -2,13 +2,17 @@ import { useState } from 'react'
 import PropTypes from 'prop-types'
 import axios from 'axios'
 import { API_BASE_URL } from '../api'
-
+// Component for handling user Login and Signup.
+// Manages email, password, authentication status, and error messages.
 export default function InputForm({setIsOpen}) {
    const [email,setEmail]=useState("")
    const [password,setPassword]=useState("")
    const [isSignUp,setIsSignUp]=useState(false) 
    const [error,setError]=useState("")
-
+// Handles the Login or Signup form submission.
+// Sends the user's email and password to the backend API.
+// Stores the authentication token and user details after success.
+// Closes the authentication form after successful login or signup.
   const handleOnSubmit=async(e)=>{
     e.preventDefault()
     let endpoint=(isSignUp) ? "signUp" : "login"
@@ -39,7 +43,8 @@ export default function InputForm({setIsOpen}) {
     </>
   )
 }
-
+// Validates the props passed to the InputForm component.
+// Ensures setIsOpen is provided as a function.
 InputForm.propTypes = {
   setIsOpen: PropTypes.func.isRequired
 }
