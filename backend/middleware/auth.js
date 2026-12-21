@@ -1,5 +1,6 @@
 const jwt=require("jsonwebtoken")
 
+// Middleware to verify the JWT token and authenticate users before allowing access to protected routes.
 const verifyToken=(req,res,next)=>{
     const authorization = req.headers.authorization
     const token = authorization?.match(/^Bearer\s+(.+)$/i)?.[1]
@@ -19,4 +20,6 @@ const verifyToken=(req,res,next)=>{
 
     return next()
 }
+
+// Export the authentication middleware for use in protected backend routes.
 module.exports=verifyToken
